@@ -480,3 +480,11 @@ nav[role="doc-toc"] a:hover, #TOC a:hover { padding-left: 4px; }
     transition: none !important;
   }
 }
+
+/* nama di blok profil tiap practicum: rata tengah */
+h3.zoom-text,
+div[style*="text-align:center"] > h3 {
+  text-align: center;
+  border-bottom: none;
+  color: var(--gelap);
+}
