@@ -8,12 +8,13 @@ project:
     - assets/epub-reader.js
 
 book:
-  title: "Quarto Template"
-  author: "Bakti Siregar, M.Sc."
+  title: "Statistics"
+  author: "Valentino Euro Pratama Miftakhul Huda"
   date: today
   description: "Deskripsi singkat tentang buku"
   cover-image: images/Cover.png
-  repo-url: https://github.com/pakardata1/ebook-template-quarto.git
+  repo-url: https://github.com/ValentinoEuro/Statistics.git
+  repo-branch: main
   repo-actions: [edit, issue]
   sidebar:
     tools:
@@ -27,9 +28,18 @@ book:
         aria-label: Pratinjau EPUB
   chapters:
     - index.qmd
-    - chapters/bab-1.qmd
-    - chapters/bab-2.qmd
-    - chapters/bab-3.qmd
+    - part: "Praktikum"
+      chapters:
+        - chapters/Practicum 01.qmd
+        - chapters/Practicum 02.qmd
+        - chapters/Practicum 03.qmd
+        - chapters/Practicum 04.qmd
+        - chapters/Practicum 05.qmd
+        - chapters/Practicum 09.qmd
+        - chapters/Practicum 10.qmd
+    - part: "Ujian Tengah Semester"
+      chapters:
+        - chapters/UTS_Valentino_52260015.qmd
     - references/referensi.qmd
 
 bibliography:

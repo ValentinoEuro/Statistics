@@ -1,0 +1,1144 @@
+---
+title: "UTS Pengantar Statistika (SDT-1305)"                                      # Judul utama dokumen
+subtitle: "Semester 1 / TA Ganjil 2026/2027"                                    # Subjudul sesi
+author: "Valentino Euro Pratama Miftakhul Huda"                                # Penulis
+date: "`r format(Sys.Date(), '%B %d, %Y')`"                                     # Tanggal otomatis
+
+output:
+  rmdformats::readthedown:                    # Format HTML Readthedown
+    self_contained: true                      # Resource eksternal (CSS/JS terpisah)
+    lib_dir: libs                             # Folder library
+    thumbnails: true                          # Thumbnail gambar
+    lightbox: true                            # Klik untuk zoom gambar
+    gallery: true                             # Mode galeri gambar
+    number_sections: true                     # Penomoran otomatis heading
+    toc_depth: 3                              # Sidebar tampil sampai ###
+                                              # (tanpa toc:true → hindari konflik)
+    highlight: tango                          # Warna 
+    df_print: "paged"                         # Tabel dengan pagination
+    code_folding: "show"                      # Kode bisa disembunyikan
+    code_download: no                         # Disable download kode
+
+css: "style.css"                              # Styling tambahan
+---
+
+<div style="text-align:center;">
+
+<img class="zoom-img"
+     src="../images/author/Foto.jpg"
+     style="width:250px;height:250px;border-radius:50%;
+            border:2px solid #2c3e50;
+            display:block;margin:auto;" />
+
+<h3 class="zoom-text" style="margin-top:12px;">Valentino Euro Pratama Miftakhul Huda</h3>
+
+<p style="text-align:center;font-size:14px;margin-top:3px;">
+<a class="zoom-link" href="https://www.linkedin.com/in/valentino-euro-pratama-miftakhul-huda?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
+       style="width:16px;height:16px;vertical-align:middle;"> LinkedIn
+</a>
+<span style="margin:0 6px;">|</span>
+<a class="zoom-link" href="https://github.com/ValentinoEuro" target="_blank" rel="noopener noreferrer"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/25/25231.png"
+       style="width:16px;height:16px;vertical-align:middle;"> GitHub
+</a>
+<span style="margin:0 6px;">|</span>
+<a class="zoom-link" href="mailto:eurovalentino0@gmail.com"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/732/732200.png"
+       style="width:16px;height:16px;vertical-align:middle;"> Email
+</a>
+</p>
+
+<p class="zoom-text" style="max-width:520px;margin:10px auto;text-align:center;
+          font-size:13.8px;line-height:1.5;color:#333;">Mahasiswa Sains Data di ITSB yang sedang membangun dasar dalam statistika, pemrograman, dan analisis data. Memiliki ketertarikan untuk mengeksplorasi data, menemukan pola, serta menghasilkan insight yang dapat digunakan dalam pengambilan keputusan.</p>
+
+</div>
+
+```{css, echo=FALSE}
+/* Kotak kode: biarkan abu-abu */
+div.sourceCode {
+  margin-bottom: 2px !important;
+}
+
+/* Semua pre di LUAR sourceCode = output → hilangkan kotaknya */
+pre:not([class]) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 0 4px 10px !important;
+  margin: 0 !important;
+}
+```
+
+# Soal 1 - Ringkasan Materi Minggu 1–7
+
+## Minggu 1 – Dasar-Dasar Statistika
+
+**A. Definisi Konsep Utama**
+
+*Statistika* adalah ilmu untuk mengumpulkan, mengolah, menyajikan, dan menafsirkan data saat kondisi tidak pasti. Statistika *deskriptif* meringkas data yang diamati, *inferensial* menggeneralisasi sampel ke populasi disertai ukuran ketidakpastian. *Populasi* adalah seluruh sasaran kesimpulan, *sampel* adalah bagian yang diamati. *Parameter* adalah ringkasan populasi, *statistik* adalah ringkasan sampel. Variabel *numerik* berupa angka yang bermakna untuk dihitung, *kategorik* berupa label atau kelompok; variabel *independen* diduga memengaruhi, *dependen* diduga dipengaruhi.
+
+**B. Rumus dan Notasi**
+
+Hubungan parameter dan statistik:
+
+| Ukuran | Parameter (Populasi) | Statistik (Sampel) |
+|---|:---:|:---:|
+| Banyaknya data | $N$ | $n$ |
+| Rata-rata | $\mu$ | $\bar{x}$ |
+| Proporsi | $p$ | $\hat{p}$ |
+| Simpangan baku | $\sigma$ | $s$ |
+
+**C. Contoh Kontekstual**
+
+Survei 400 UMKM kuliner Bandung menemukan 72% menerima QRIS: angka 72% adalah statistik deskriptif, sedangkan klaim "sekitar tujuh dari sepuluh UMKM Bandung" adalah inferensi tentang parameter. Lama memakai QRIS berperan sebagai independen, omzet sebagai dependen.
+
+**D. Kapan Digunakan**
+
+Di awal analisis, untuk menentukan siapa yang ingin disimpulkan, unit observasinya, dan apakah klaim hanya menggambarkan atau menggeneralisasi. Deskriptif dipakai untuk meringkas data, inferensial untuk menggeneralisasi.
+
+## Minggu 2 – Jenis Data, Sumber Data, dan Skala Pengukuran
+
+**A. Definisi Konsep Utama**
+
+Data *kualitatif* berupa label atau kategori, *kuantitatif* berupa angka hasil menghitung atau mengukur; kuantitatif terbagi *diskrit* (hasil menghitung) dan *kontinu* (hasil mengukur). Data *primer* dikumpulkan sendiri, *sekunder* dikumpulkan pihak lain lalu dipakai ulang. Skala *nominal* hanya membedakan, *ordinal* ditambah urutan, *interval* ditambah jarak setara tanpa nol mutlak, *rasio* ditambah nol mutlak. Baris dataset adalah *observasi*, kolom adalah *variabel*; *feature* adalah masukan, *target* adalah yang diprediksi.
+
+| Skala | Sifat | Contoh | Ringkasan yang sah |
+|---|---|---|---|
+| Nominal | Identitas | Golongan darah, metode bayar | Frekuensi, modus |
+| Ordinal | + Urutan | Tingkat kepuasan, pendidikan | + Median, persentil |
+| Interval | + Jarak setara | Suhu °C, tahun kalender | + Mean, simpangan baku |
+| Rasio | + Nol mutlak | Berat, jumlah transaksi | + Rasio, koefisien variasi |
+
+**B. Rumus dan Notasi**
+
+Perbandingan $r = x_2 / x_1$ hanya bermakna pada skala rasio. Karena $K = {}^\circ C + 273{,}15$, suhu 20 °C bukan "dua kali" 10 °C (sekitar 1,035 kali dalam Kelvin).
+
+**C. Contoh Kontekstual**
+
+Data pelanggan *e-commerce*: `churn` (target, nominal), `segmen` Bronze–Platinum (*feature*, ordinal), `total_belanja` (*feature*, rasio, kontinu).
+
+**D. Kapan Digunakan**
+
+Skala menentukan ringkasan yang sah: modus untuk nominal, median untuk ordinal, mean untuk interval dan rasio, koefisien variasi hanya untuk rasio. Jenis target menentukan klasifikasi (kategorik) atau regresi (numerik).
+
+## Minggu 3 – Metode Pengumpulan Data, Sampling, dan Jenis Bias
+
+**A. Definisi Konsep Utama**
+
+*Observasi* mencatat perilaku langsung, *survei* memakai pertanyaan terstruktur, *wawancara* menggali alasan, *eksperimen* memberi perlakuan acak. *Probability sampling* memberi setiap unit peluang terpilih yang diketahui dan lebih dari nol: *simple random* (peluang sama), *systematic* (setiap unit ke-$k$ dari titik awal acak), *stratified* (acak di tiap strata homogen), *cluster* (acak kelompok alami, semua anggotanya diamati). *Non-probability sampling* tidak acak: *convenience* (mudah dijangkau), *purposive* (pertimbangan peneliti), *quota* (jatah per kelompok). Bias: *sampling* (sebagian populasi lebih mungkin terpilih), *response* (jawaban tidak jujur atau digiring), *measurement* (alat ukur keliru sistematik).
+
+| Aspek | Probability Sampling | Non-probability Sampling |
+|---|---|---|
+| Cara memilih | Acak | Tidak acak |
+| Peluang terpilih | Diketahui, lebih dari nol | Tidak diketahui |
+| Generalisasi ke populasi | Sah, ketidakpastian dapat diukur | Berisiko bias |
+
+**B. Rumus dan Notasi**
+
+$$k = \frac{N}{n} \qquad\qquad n_h = n \times \frac{N_h}{N}$$
+
+Keterangan: $N$ ukuran populasi, $n$ ukuran sampel, $N_h$ ukuran strata ke-$h$.
+
+**C. Contoh Kontekstual**
+
+Survei QRIS 120 dari 1.200 pedagang di 4 pasar memakai *stratified* per pasar karena adopsi berbeda jauh.
+
+**D. Kapan Digunakan**
+
+*Probability* untuk inferensi ke populasi, *non-probability* untuk uji coba kuesioner atau wawancara ahli. *Stratified* dipakai saat kelompok berbeda jauh, *cluster* saat anggaran terbatas.
+
+## Minggu 4 – Penyajian dan Visualisasi Data
+
+**A. Definisi Konsep Utama**
+
+*Tabel frekuensi* menghitung berapa kali sebuah nilai atau kelas muncul. Frekuensi *absolut* adalah jumlah datanya, *relatif* adalah porsinya dari total, *kumulatif* adalah jumlah yang ditambah terus dari kelas pertama. *Bar chart* memakai batang terpisah untuk kategori. *Pie chart* cocok untuk sedikit kategori sebagai bagian dari keseluruhan. *Histogram* memakai batang menempel untuk angka. *Stem-and-leaf* memecah angka jadi batang dan daun, jadi nilai aslinya tetap terbaca. Grafik yang jujur punya skala bar chart mulai dari nol, label lengkap, *bin* yang dicoba beberapa kali, dan interpretasi bentuk, pusat, sebaran, serta keanehan.
+
+**B. Rumus dan Notasi**
+
+$$\text{Relatif} = \frac{f}{n} \qquad \text{Persen} = \frac{f}{n} \times 100\% \qquad F_i = f_1 + f_2 + \dots + f_i$$
+
+$$k = 1 + 3{,}322 \log_{10} n \qquad\qquad w = \frac{R}{k}$$
+
+Keterangan: $f$ frekuensi kelas, $n$ total data, $R$ rentang.
+
+**C. Contoh Kontekstual**
+
+Cara bayar 20 transaksi kedai kopi digambar sebagai bar chart, lalu waktu tunggu 20 pelanggan sebagai histogram dan stem-and-leaf.
+
+```{r}
+library(tidyverse)
+library(kableExtra)
+
+bayar <- c("QRIS", "Tunai", "QRIS", "Debit", "QRIS", "E-Wallet", "Tunai",
+           "QRIS", "Debit", "QRIS", "Tunai", "E-Wallet", "QRIS", "Debit",
+           "QRIS", "Tunai", "QRIS", "E-Wallet", "QRIS", "Tunai")
+
+tabel <- as.data.frame(table(bayar), stringsAsFactors = FALSE) %>%
+  rename(Metode = bayar, f = Freq) %>%
+  arrange(desc(f)) %>%
+  mutate(Relatif   = round(f / sum(f), 2),
+         Persen    = round(f / sum(f) * 100, 1),
+         Kumulatif = cumsum(f))
+
+# Tabel frekuensi, kolom f diwarnai sesuai besarnya
+tabel %>%
+  kable(caption = "Frekuensi Metode Pembayaran (n = 20)") %>%
+  kable_styling(bootstrap_options = c("hover", "condensed"), full_width = FALSE) %>%
+  column_spec(2, bold = TRUE, color = "white",
+              background = spec_color(tabel$f, end = 0.7))
+
+# Bar chart horizontal, sumbu mulai dari nol
+ggplot(tabel, aes(x = reorder(Metode, f), y = f, fill = Metode)) +
+  geom_col(width = 0.65, show.legend = FALSE) +
+  geom_text(aes(label = paste0(f, " (", Persen, "%)")), hjust = -0.1, size = 4) +
+  coord_flip() +
+  scale_y_continuous(limits = c(0, 12), expand = c(0, 0)) +
+  scale_fill_brewer(palette = "Set2") +
+  labs(title = "Metode Pembayaran di Kedai Kopi",
+       subtitle = "Sumbu mulai dari nol supaya panjang batang jujur",
+       x = "Metode Pembayaran", y = "Jumlah Transaksi",
+       caption = "Data buatan sendiri, n = 20") +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.major.y = element_blank(),
+        plot.title = element_text(face = "bold"))
+```
+
+```{r}
+waktu <- c(3, 5, 4, 6, 5, 7, 4, 5, 6, 8, 5, 4, 6, 5, 12, 4, 5, 6, 7, 5)  # menit
+
+# Histogram dengan lebar bin 2 menit
+ggplot(data.frame(waktu), aes(x = waktu)) +
+  geom_histogram(binwidth = 2, boundary = 2, fill = "#E76F51", color = "white") +
+  labs(title = "Waktu Tunggu Pelanggan", subtitle = "Lebar bin = 2 menit",
+       x = "Waktu tunggu (menit)", y = "Jumlah pelanggan") +
+  theme_minimal(base_size = 12)
+
+stem(waktu)   # batang dan daun
+```
+
+**D. Kapan Digunakan**
+
+Tabel frekuensi dipakai paling awal untuk mengenal data. Bar chart untuk kategori, histogram untuk angka, pie chart hanya bila kategorinya 2 sampai 5, stem-and-leaf bila datanya sedikit.
+
+## Minggu 5 – Ukuran Pemusatan dan Penyebaran
+
+**A. Definisi Konsep Utama**
+
+*Mean* adalah jumlah semua nilai dibagi banyaknya data. *Weighted mean* dipakai bila tiap nilai punya bobot, misalnya SKS. *Median* adalah nilai tengah setelah data diurutkan. *Modus* adalah nilai yang paling sering muncul. *Range* adalah selisih nilai terbesar dan terkecil. *Varians* adalah rata-rata kuadrat jarak data ke mean, *standar deviasi* adalah akarnya sehingga satuannya sama dengan data. *Koefisien variasi* (CV) adalah standar deviasi dibagi mean, dalam persen. Satu nilai ekstrem menarik mean dan menggelembungkan range, varians, standar deviasi, dan CV, sedangkan median hampir tidak berubah.
+
+**B. Rumus dan Notasi**
+
+$$\bar{x} = \frac{\sum x_i}{n} \qquad \bar{x}_w = \frac{\sum w_i x_i}{\sum w_i} \qquad s^2 = \frac{\sum (x_i - \bar{x})^2}{n-1}$$
+
+$$s = \sqrt{s^2} \qquad \text{Range} = x_{\max} - x_{\min} \qquad CV = \frac{s}{\bar{x}} \times 100\%$$
+
+Keterangan: $x_i$ data ke-$i$, $w_i$ bobot, $n$ banyak data, $s$ standar deviasi sampel.
+
+**C. Contoh Kontekstual**
+
+Waktu antar 7 pesanan, satu pesanan terkena macet parah. Tabel membandingkan ukuran dengan dan tanpa nilai ekstrem.
+
+```{r}
+library(tidyverse)
+library(kableExtra)
+
+antar <- c(18, 20, 21, 22, 24, 25, 90)   # menit; 90 = kena macet parah
+
+ukuran <- function(x) c(Mean = mean(x), Median = median(x),
+                        Range = diff(range(x)), SD = sd(x),
+                        CV_persen = sd(x) / mean(x) * 100)
+
+rbind("Dengan nilai ekstrem" = ukuran(antar),
+      "Tanpa nilai ekstrem"  = ukuran(antar[antar < 90])) %>%
+  round(1) %>%
+  kable(caption = "Pengaruh Satu Nilai Ekstrem pada Pusat dan Sebaran") %>%
+  kable_styling(full_width = FALSE) %>%
+  row_spec(1, background = "#FDE2E4") %>%
+  row_spec(2, background = "#E2F0CB")
+
+# Garis mean tertarik ke nilai ekstrem, garis median tidak
+ggplot(data.frame(antar), aes(x = antar, y = 0)) +
+  geom_point(size = 5, color = "#264653", alpha = 0.8) +
+  geom_vline(xintercept = mean(antar), color = "#E63946", linewidth = 1) +
+  geom_vline(xintercept = median(antar), color = "#2A9D8F",
+             linewidth = 1, linetype = "dashed") +
+  annotate("text", x = mean(antar), y = 0.3, label = "Mean",
+           color = "#E63946", hjust = -0.2) +
+  annotate("text", x = median(antar), y = -0.3, label = "Median",
+           color = "#2A9D8F", hjust = 1.2) +
+  ylim(-0.5, 0.5) +
+  labs(title = "Mean Tertarik ke Nilai Ekstrem, Median Tetap",
+       x = "Waktu antar (menit)", y = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(axis.text.y = element_blank(),
+        panel.grid.major.y = element_blank(),
+        panel.grid.minor.y = element_blank())
+
+weighted.mean(c(4, 3, 3.5, 2), w = c(3, 4, 3, 2))   # IPK dengan bobot SKS
+names(which.max(table(c("QRIS", "Tunai", "QRIS", "Debit", "QRIS"))))  # modus
+```
+
+**D. Kapan Digunakan**
+
+Mean untuk data simetris tanpa nilai ekstrem, median untuk data menceng, modus untuk kategori. CV dipakai membandingkan variasi dua variabel berbeda satuan, hanya untuk skala rasio.
+
+## Minggu 6 – Ukuran Posisi, Outlier, dan Bentuk Distribusi
+
+**A. Definisi Konsep Utama**
+
+*Kuartil* membagi data terurut jadi 4 bagian sama banyak (Q1, Q2 = median, Q3), *desil* jadi 10 bagian, *persentil* jadi 100 bagian. *IQR* adalah Q3 dikurangi Q1, lebar 50% data di tengah. *Outlier* adalah nilai yang jauh dari kebanyakan data. Metode *IQR* menandai nilai di luar pagar 1,5 kali IQR. *Boxplot* menggambar kuartil dan pagar itu, titik di luarnya adalah kandidat outlier. *Z-score* menandai nilai yang jauh dari mean dalam satuan standar deviasi. Bentuk distribusi: *simetris* (mean sekitar median), *right-skewed* (ekor kanan, mean lebih besar), *left-skewed* (ekor kiri, mean lebih kecil).
+
+| Aspek | Metode IQR | Metode Z-score |
+|---|---|---|
+| Dasar hitung | Kuartil | Mean dan standar deviasi |
+| Batas | Di luar Q1 − 1,5×IQR atau Q3 + 1,5×IQR | $\lvert z \rvert > 2$ perlu diperhatikan, $\lvert z \rvert > 3$ ekstrem |
+| Tahan nilai ekstrem | Ya | Tidak, outlier ikut menaikkan SD |
+| Paling cocok | Data menceng | Data berbentuk lonceng |
+
+**B. Rumus dan Notasi**
+
+$$IQR = Q_3 - Q_1 \qquad \text{Batas bawah} = Q_1 - 1{,}5 \times IQR \qquad \text{Batas atas} = Q_3 + 1{,}5 \times IQR$$
+
+$$z = \frac{x - \bar{x}}{s} \qquad\qquad \text{Posisi persentil ke-}k = \frac{k}{100} \times n$$
+
+Keterangan: $k$ urutan persentil, $n$ banyak data, $s$ standar deviasi.
+
+**C. Contoh Kontekstual**
+
+Waktu proses 15 pesanan diperiksa dengan IQR dan z-score, lalu digambar dengan boxplot.
+
+```{r}
+library(tidyverse)
+library(kableExtra)
+
+proses <- c(12, 14, 15, 15, 16, 17, 18, 18, 19, 20, 21, 22, 23, 25, 36)  # menit
+
+quantile(proses, c(0.1, 0.25, 0.5, 0.75, 0.9))   # desil dan kuartil
+
+q1 <- unname(quantile(proses, 0.25))
+q3 <- unname(quantile(proses, 0.75))
+pagar <- c(bawah = q1 - 1.5 * IQR(proses), atas = q3 + 1.5 * IQR(proses))
+
+pesanan <- data.frame(no = 1:15, proses) %>%
+  mutate(z = as.numeric(scale(proses)),
+         outlier_IQR = proses < pagar["bawah"] | proses > pagar["atas"],
+         status_z = case_when(abs(z) > 3 ~ "Ekstrem",
+                              abs(z) > 2 ~ "Perlu diperhatikan",
+                              TRUE ~ "Normal"))
+
+# Pesanan yang ditandai oleh salah satu metode
+pesanan %>%
+  filter(outlier_IQR | status_z != "Normal") %>%
+  kable(digits = 2, caption = "Pesanan yang Ditandai IQR atau Z-score") %>%
+  kable_styling(full_width = FALSE)
+
+c(Mean = mean(proses), Median = median(proses))   # mean > median: menjulur kanan
+
+# Boxplot dengan titik-titik data, outlier IQR berwarna merah
+ggplot(pesanan, aes(x = "", y = proses)) +
+  geom_boxplot(width = 0.4, fill = "#BDE0FE", outlier.shape = NA) +
+  geom_jitter(aes(color = outlier_IQR), width = 0.08, size = 3) +
+  scale_color_manual(values = c("FALSE" = "#6C757D", "TRUE" = "#E63946"),
+                     labels = c("Normal", "Outlier (IQR)"), name = NULL) +
+  coord_flip() +
+  labs(title = "Waktu Proses Pesanan", x = NULL, y = "Waktu proses (menit)") +
+  theme_minimal(base_size = 12)
+```
+
+**D. Kapan Digunakan**
+
+IQR dipakai untuk data menceng atau ada nilai ekstrem, z-score untuk data berbentuk lonceng. Outlier adalah tanda untuk diselidiki, bukan untuk langsung dihapus.
+
+## Minggu 7 – Standardisasi, Perbandingan Kelompok, dan EDA
+
+**A. Definisi Konsep Utama**
+
+*Standardisasi* mengubah data supaya variabel berbeda satuan bisa dibandingkan. *Z-score* menunjukkan berapa standar deviasi sebuah nilai dari mean, hasilnya bermean 0 dan SD 1. *Min-max* mengubah data ke rentang 0 sampai 1, *robust scaling* memakai median dan IQR. Membandingkan kelompok berarti melihat *center*, *spread*, dan *distribusi*. *EDA* adalah mengenal data sebelum menyimpulkan, dengan 8 langkah: pertanyaan, struktur, kualitas, univariat, antar kelompok, bivariat, anomali, insight. *Pattern* adalah kecenderungan berulang, *anomaly* adalah data yang melanggar logika walau tidak ekstrem, *outlier* adalah nilai jauh dari kebanyakan data, *insight* adalah temuan berguna beserta batasannya.
+
+**B. Rumus dan Notasi**
+
+$$z = \frac{x - \bar{x}}{s} \qquad \text{Min-max} = \frac{x - x_{\min}}{x_{\max} - x_{\min}} \qquad \text{Robust} = \frac{x - \text{median}}{IQR}$$
+
+Keterangan: $x$ nilai asli, $\bar{x}$ rata-rata, $s$ standar deviasi.
+
+**C. Contoh Kontekstual**
+
+Lima cabang kedai dibandingkan lewat z-score; keluhan dan waktu antar dibalik tandanya karena makin kecil makin baik. Lalu dua wilayah dibandingkan.
+
+```{r}
+library(tidyverse)
+library(kableExtra)
+
+cabang <- data.frame(
+  Cabang  = c("Alpha", "Bravo", "Cakra", "Delta", "Elang"),
+  Omzet   = c(120, 95, 150, 80, 110),   # juta rupiah, makin besar makin baik
+  Keluhan = c(4, 9, 6, 15, 5),          # jumlah, makin kecil makin baik
+  Antar   = c(18, 25, 22, 35, 20)       # menit, makin kecil makin baik
+)
+
+z <- as.data.frame(scale(cabang[, -1]))   # ubah ke z-score
+z$Keluhan <- -z$Keluhan                   # balik tanda
+z$Antar   <- -z$Antar
+
+cabang$Indeks    <- round(rowMeans(z), 2)
+cabang$Peringkat <- rank(-cabang$Indeks)
+cabang <- cabang %>% arrange(Peringkat)
+
+cabang %>%
+  kable(caption = "Indeks Kinerja Cabang dari Rata-rata Z-score") %>%
+  kable_styling(full_width = FALSE) %>%
+  column_spec(5, bold = TRUE, color = "white",
+              background = spec_color(cabang$Indeks, end = 0.7))
+
+ggplot(cabang, aes(x = reorder(Cabang, Indeks), y = Indeks, fill = Indeks > 0)) +
+  geom_col(width = 0.6, show.legend = FALSE) +
+  geom_hline(yintercept = 0, color = "grey30") +
+  scale_fill_manual(values = c("TRUE" = "#2A9D8F", "FALSE" = "#E76F51")) +
+  coord_flip() +
+  labs(title = "Indeks Kinerja Cabang",
+       subtitle = "Di atas 0 berarti di atas rata-rata semua cabang",
+       x = NULL, y = "Indeks (rata-rata z-score)") +
+  theme_minimal(base_size = 12)
+```
+
+```{r}
+antar_wilayah <- data.frame(
+  wilayah = rep(c("Kota", "Pinggiran"), each = 8),
+  menit   = c(15, 17, 18, 18, 19, 20, 22, 24,
+              20, 25, 28, 30, 33, 35, 41, 52)
+)
+
+# Bandingkan center, spread, dan variasi relatif tiap wilayah
+antar_wilayah %>%
+  group_by(wilayah) %>%
+  summarise(Median = median(menit), SD = sd(menit), IQR = IQR(menit),
+            CV_persen = sd(menit) / mean(menit) * 100, .groups = "drop") %>%
+  kable(digits = 1, caption = "Perbandingan Waktu Antar per Wilayah") %>%
+  kable_styling(full_width = FALSE)
+
+# Violin + boxplot + titik data untuk melihat distribusi
+ggplot(antar_wilayah, aes(x = wilayah, y = menit, fill = wilayah)) +
+  geom_violin(alpha = 0.35, color = NA, show.legend = FALSE) +
+  geom_boxplot(width = 0.15, fill = "white", outlier.shape = NA) +
+  geom_jitter(width = 0.05, size = 2, alpha = 0.8) +
+  scale_fill_manual(values = c("Kota" = "#4361EE", "Pinggiran" = "#F72585")) +
+  labs(title = "Waktu Antar: Kota vs Pinggiran",
+       x = NULL, y = "Waktu antar (menit)") +
+  theme_minimal(base_size = 12)
+```
+
+**D. Kapan Digunakan**
+
+Z-score dipakai saat satuan berbeda atau membuat indeks gabungan, robust scaling saat ada nilai ekstrem. EDA dipakai sebelum membuat model atau kesimpulan.
+
+## Ringkasan Rumus dan Keterkaitan dengan Soal 2
+
+| Ukuran | Rumus | Kegunaan |
+|---|:---:|---|
+| Mean | $\bar{x} = \dfrac{\sum x_i}{n}$ | Pusat data, peka terhadap nilai ekstrem |
+| Varians | $s^2 = \dfrac{\sum (x_i - \bar{x})^2}{n-1}$ | Rata-rata kuadrat jarak data ke mean |
+| Standar deviasi | $s = \sqrt{s^2}$ | Sebaran data dengan satuan yang sama dengan data |
+| Koefisien variasi | $CV = \dfrac{s}{\bar{x}} \times 100\%$ | Membandingkan variasi variabel berbeda satuan |
+| IQR | $IQR = Q_3 - Q_1$ | Lebar 50% data di tengah, tahan nilai ekstrem |
+| Batas outlier | $Q_1 - 1{,}5 \times IQR$ dan $Q_3 + 1{,}5 \times IQR$ | Nilai di luar batas menjadi kandidat outlier |
+| Z-score | $z = \dfrac{x - \bar{x}}{s}$ | $\lvert z \rvert > 2$ perlu diperhatikan, $\lvert z \rvert > 3$ ekstrem |
+
+Keterangan: $x_i$ data ke-$i$, $n$ banyak data, $\bar{x}$ rata-rata sampel, $s$ standar deviasi sampel, $Q_1$ dan $Q_3$ kuartil pertama dan ketiga.
+
+**Keterkaitan dengan Soal 2.** Seluruh materi minggu 1–7 menjadi urutan kerja pada studi kasus EDA. Konsep dasar dan jenis data (minggu 1–2) dipakai untuk mengenali variabel dan skalanya pada tahap *Data Understanding*, sedangkan pemahaman sampling dan bias (minggu 3) membantu menilai kualitas data. Tabel frekuensi dan grafik (minggu 4) serta ukuran pemusatan dan penyebaran (minggu 5) dipakai pada analisis univariat dan bivariat. Kuartil, IQR, dan z-score (minggu 6–7) dipakai untuk mendeteksi outlier dan menstandardisasi data, sementara prinsip EDA (minggu 7) mengarahkan seluruh proses dari pertanyaan hingga insight dan rekomendasi bisnis (Diez et al., 2019).
+
+# Soal 2 - Studi Kasus Exploratory Data Analysis (EDA)
+
+Sebuah perusahaan layanan digital ingin mengevaluasi aktivitas transaksi selama 30 hari. Sebagai Data Analyst, saya melakukan *Exploratory Data Analysis* (EDA) untuk memahami karakteristik data, menemukan pola dan hubungan antarvariabel, mengidentifikasi outlier dan anomali, serta menyusun rekomendasi bagi perusahaan. 
+
+```{r s2-setup, message=FALSE, warning=FALSE}
+library(tidyverse)
+library(readxl)
+library(kableExtra)
+
+knitr::opts_chunk$set(fig.align = "center", fig.width = 8, fig.height = 4.5,
+                      message = FALSE, warning = FALSE)
+
+# Nama dan label variabel numerik
+num_vars  <- c("Jumlah_Transaksi", "Waktu_Proses_Menit", "Nilai_Transaksi_Juta_Rp")
+label_num <- c("Jumlah Transaksi", "Waktu Proses (menit)", "Nilai Transaksi (juta Rp)")
+
+# Warna konsisten
+warna_kanal   <- c(Online = "#4361EE", Offline = "#F72585")
+warna_layanan <- c(Reguler = "#2A9D8F", Express = "#E9C46A", Premium = "#E76F51")
+
+# Warna per variabel numerik (dipakai di histogram dan box plot)
+warna_var <- c("Jumlah Transaksi"          = "#4361EE",
+               "Waktu Proses (menit)"      = "#2A9D8F",
+               "Nilai Transaksi (juta Rp)" = "#E76F51")
+
+# Penanda outlier metode IQR (hanya menandai, tidak menghapus)
+flag_iqr <- function(x) {
+  q <- unname(quantile(x, c(0.25, 0.75)))
+  i <- q[2] - q[1]
+  x < q[1] - 1.5 * i | x > q[2] + 1.5 * i
+}
+
+# Modus (bisa lebih dari satu nilai)
+modus <- function(x) {
+  t <- table(x)
+  as.numeric(names(t)[t == max(t)])
+}
+```
+
+## Data Understanding dan Data Quality
+
+**1. Import dan 10 baris pertama.**
+
+```{r s2-import}
+df_raw <- read_excel("../data/Dataset_EDA_30_Observasi.xlsx", sheet = "Dataset")
+
+df_raw %>%
+  head(10) %>%
+  kable(caption = "10 Baris Pertama Dataset") %>%
+  kable_styling(bootstrap_options = c("hover", "condensed"), full_width = FALSE)
+```
+
+**2. Struktur, dimensi, nama kolom, dan tipe data.**
+
+```{r s2-struktur}
+str(df_raw)
+cat("Dimensi:", nrow(df_raw), "baris x", ncol(df_raw), "kolom\n")
+
+tibble(Variabel  = names(df_raw),
+       Tipe_di_R = unname(sapply(df_raw, function(x) class(x)[1]))) %>%
+  kable(caption = "Nama Kolom dan Tipe Data di R") %>%
+  kable_styling(full_width = FALSE)
+```
+
+`Tanggal` diubah ke `Date`, `Kanal` dan `Jenis_Layanan` ke `factor`, dan kolom bantu `Obs` (nomor observasi) ditambahkan. Tidak ada nilai yang diubah.
+
+```{r s2-konversi}
+df <- df_raw %>%
+  mutate(Tanggal       = as.Date(Tanggal),
+         Kanal         = factor(Kanal, levels = c("Online", "Offline")),
+         Jenis_Layanan = factor(Jenis_Layanan, levels = c("Reguler", "Express", "Premium")),
+         Obs           = row_number())
+
+glimpse(df)
+
+# Persiapan analisis berikutnya (tidak mengubah/menghapus nilai)
+df_long <- df %>%
+  select(Obs, Tanggal, Kanal, Jenis_Layanan, all_of(num_vars)) %>%
+  pivot_longer(all_of(num_vars), names_to = "Variabel", values_to = "Nilai") %>%
+  mutate(Variabel = factor(Variabel, levels = num_vars, labels = label_num))
+
+df <- df %>%
+  mutate(across(all_of(num_vars), flag_iqr, .names = "out_{.col}"),
+         any_out = if_any(starts_with("out_")))
+
+ringkas_num <- df_long %>%
+  group_by(Variabel) %>%
+  summarise(Mean = mean(Nilai), Median = median(Nilai), .groups = "drop") %>%
+  pivot_longer(c(Mean, Median), names_to = "Ukuran", values_to = "Nilai")
+```
+
+**3. Jenis data dan skala pengukuran.**
+
+```{r s2-skala}
+tibble::tribble(
+  ~Variabel, ~Jenis_Data, ~Skala, ~Alasan,
+  "Tanggal", "Kuantitatif (waktu)", "Interval",
+  "Jarak antartanggal setara, tidak ada nol mutlak.",
+  "Kanal", "Kualitatif", "Nominal",
+  "Hanya label pembeda, tanpa urutan.",
+  "Jenis_Layanan", "Kualitatif", "Ordinal",
+  "Tingkat layanan dapat diurutkan, jaraknya tidak terukur.",
+  "Jumlah_Transaksi", "Kuantitatif diskrit", "Rasio",
+  "Hasil menghitung, ada nol mutlak.",
+  "Waktu_Proses_Menit", "Kuantitatif kontinu", "Rasio",
+  "Hasil mengukur, ada nol mutlak.",
+  "Nilai_Transaksi_Juta_Rp", "Kuantitatif kontinu", "Rasio",
+  "Hasil mengukur, ada nol mutlak."
+) %>%
+  kable(col.names = c("Variabel", "Jenis Data", "Skala", "Alasan"),
+        caption = "Jenis Data dan Skala Pengukuran") %>%
+  kable_styling(bootstrap_options = c("hover", "condensed"), full_width = FALSE)
+```
+
+**4–5. Missing value dan duplikat.**
+
+```{r s2-kualitas}
+tibble(Variabel      = names(df_raw),
+       Missing_Value = unname(colSums(is.na(df_raw)))) %>%
+  kable(caption = "Jumlah Missing Value per Variabel") %>%
+  kable_styling(full_width = FALSE)
+
+cat("Total missing value             :", sum(is.na(df_raw)), "\n")
+cat("Baris duplikat                  :", sum(duplicated(df_raw)), "\n")
+cat("Tanggal ganda                   :", sum(duplicated(df$Tanggal)), "\n")
+cat("Tanggal berurutan harian        :", all(diff(df$Tanggal) == 1), "\n")
+cat("Nilai <= 0 pada variabel numerik:", sum(df[num_vars] <= 0), "\n")
+```
+
+**6. Kesiapan dataset.** Data terdiri atas 30 observasi dan 6 variabel, tanpa missing value dan tanpa duplikat. Tanggal berurutan harian (1–30 Januari 2026) dan semua nilai numerik positif. Hanya tipe data yang disesuaikan, tanpa mengubah nilai, sehingga dataset **siap dianalisis**. Nilai ekstrem tidak dihapus dan baru dievaluasi pada bagian outlier.
+
+## Univariate Analysis dan Statistika Deskriptif
+
+**1. Tabel frekuensi.**
+
+```{r s2-univariat-frekuensi}
+tabel_frek <- function(x, nama) {
+  as.data.frame(table(x), stringsAsFactors = FALSE) %>%
+    setNames(c(nama, "f")) %>%
+    mutate(Relatif    = round(f / sum(f), 3),
+           Persen     = round(f / sum(f) * 100, 1),
+           Kumulatif  = cumsum(f),
+           Kum_Persen = round(cumsum(f) / sum(f) * 100, 1))
+}
+
+tabel_kanal   <- tabel_frek(df$Kanal, "Kanal")
+tabel_layanan <- tabel_frek(df$Jenis_Layanan, "Jenis_Layanan")
+
+tabel_kanal %>%
+  kable(caption = "Tabel Frekuensi Kanal") %>%
+  kable_styling(full_width = FALSE)
+
+tabel_layanan %>%
+  kable(caption = "Tabel Frekuensi Jenis Layanan") %>%
+  kable_styling(full_width = FALSE)
+
+# Pelengkap: total transaksi per jenis layanan
+df %>%
+  group_by(Jenis_Layanan) %>%
+  summarise(Total_Transaksi = sum(Jumlah_Transaksi), .groups = "drop") %>%
+  mutate(Persen = round(Total_Transaksi / sum(Total_Transaksi) * 100, 1)) %>%
+  kable(caption = "Total Transaksi per Jenis Layanan") %>%
+  kable_styling(full_width = FALSE)
+```
+
+**2. Statistika deskriptif.**
+
+```{r s2-univariat-deskriptif}
+df_long %>%
+  group_by(Variabel) %>%
+  summarise(Mean      = mean(Nilai),
+            Median    = median(Nilai),
+            Modus     = paste(modus(Nilai), collapse = ", "),
+            Min       = min(Nilai),
+            Maks      = max(Nilai),
+            Range     = max(Nilai) - min(Nilai),
+            Varians   = var(Nilai),
+            SD        = sd(Nilai),
+            CV_persen = sd(Nilai) / mean(Nilai) * 100,
+            .groups = "drop") %>%
+  kable(digits = 2, caption = "Statistika Deskriptif Variabel Numerik") %>%
+  kable_styling(bootstrap_options = c("hover", "condensed"), full_width = FALSE)
+```
+
+**3. Bar chart Kanal.**
+
+```{r s2-univariat-bar}
+ggplot(tabel_kanal, aes(x = Kanal, y = f, fill = Kanal)) +
+  geom_col(width = 0.55, show.legend = FALSE) +
+  geom_text(aes(label = paste0(f, " hari (", Persen, "%)")), vjust = -0.5, size = 4) +
+  scale_fill_manual(values = warna_kanal) +
+  scale_y_continuous(limits = c(0, 18), expand = c(0, 0)) +
+  labs(title = "Frekuensi Pengamatan per Kanal",
+       x = "Kanal", y = "Jumlah hari") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"),
+        panel.grid.major.x = element_blank())
+```
+
+**4. Pie chart Jenis Layanan.**
+
+```{r s2-univariat-pie}
+ggplot(tabel_layanan, aes(x = "", y = f, fill = Jenis_Layanan)) +
+  geom_col(width = 1, color = "white") +
+  coord_polar(theta = "y") +
+  geom_text(aes(label = paste0(Persen, "%")),
+            position = position_stack(vjust = 0.5),
+            color = "white", fontface = "bold", size = 5) +
+  scale_fill_manual(values = warna_layanan) +
+  labs(title = "Proporsi Hari Pengamatan per Jenis Layanan", fill = "Jenis Layanan") +
+  theme_void(base_size = 12) +
+  theme(plot.title = element_text(face = "bold", hjust = 0.5))
+```
+
+**5. Histogram.** Jumlah bin mengikuti aturan Sturges, $k = 1 + 3{,}322 \log_{10} 30 \approx 6$. Sebagai pembanding, grafik yang sama dibuat dengan 12 bin. Garis merah = mean, garis putus-putus = median.
+
+```{r s2-univariat-hist, fig.width=11, fig.height=4}
+plot_hist <- function(k) {
+  ggplot(df_long, aes(x = Nilai)) +
+    geom_histogram(bins = k, fill = "#E76F51", color = "white") +
+    geom_vline(data = ringkas_num, aes(xintercept = Nilai, color = Ukuran, linetype = Ukuran),
+               linewidth = 0.9) +
+    scale_color_manual(values = c(Mean = "#E63946", Median = "#264653")) +
+    facet_wrap(~ Variabel, scales = "free", nrow = 1) +
+    labs(title = paste0("Distribusi Variabel Numerik (", k, " bin)"),
+         x = "Nilai", y = "Frekuensi", color = NULL, linetype = NULL) +
+    theme_minimal(base_size = 11) +
+    theme(plot.title = element_text(face = "bold"), legend.position = "bottom")
+}
+
+plot_hist(6)
+plot_hist(12)
+```
+
+**6. Box plot.** Setiap variabel punya skala Y sendiri. Titik merah = kandidat outlier (metode IQR).
+
+```{r s2-univariat-box, fig.width=11, fig.height=4.5}
+label_out <- df_long %>%
+  group_by(Variabel) %>%
+  mutate(out = flag_iqr(Nilai)) %>%
+  ungroup() %>%
+  filter(out)
+
+ggplot(df_long, aes(x = "", y = Nilai, fill = Variabel)) +
+  geom_boxplot(width = 0.5, alpha = 0.8, outlier.shape = NA, show.legend = FALSE) +
+  geom_jitter(aes(color = Variabel), width = 0.08, size = 2, alpha = 0.7,
+              show.legend = FALSE) +
+  geom_point(data = label_out, color = "#E63946", size = 3.5) +
+  geom_text(data = label_out, aes(label = paste0("Obs ", Obs)),
+            hjust = -0.3, color = "#E63946", size = 3.5) +
+  scale_fill_manual(values = warna_var) +
+  scale_color_manual(values = warna_var) +
+  facet_wrap(~ Variabel, scales = "free_y", nrow = 1) +
+  labs(title = "Box Plot Variabel Numerik",
+       subtitle = "Titik merah = kandidat outlier (metode IQR)",
+       x = NULL, y = "Nilai") +
+  theme_minimal(base_size = 11) +
+  theme(plot.title = element_text(face = "bold"))
+```
+
+**Pertanyaan interpretasi:**
+
+- **Kanal dengan frekuensi tertinggi:** tidak ada, Online dan Offline sama-sama 15 hari (50%).
+- **Jenis layanan terbanyak:** frekuensinya sama (10 hari atau 33,3% per layanan). Kalau dilihat dari total transaksi, Premium paling besar (794), disusul Express (728) dan Reguler (693).
+- **Bentuk distribusi:**
+  - Jumlah_Transaksi: mean 73,83 ≈ median 72, jadi **simetris**.
+  - Waktu_Proses: mean 32,66 > median 30,1, jadi **right-skewed**.
+  - Nilai_Transaksi: mean 3,18 sedikit > median 3,13, jadi **right-skewed tipis**.
+- **Paling bervariasi:** Nilai_Transaksi (CV 45,5%), lalu Waktu_Proses (41,2%) dan Jumlah_Transaksi (33,2%). CV lebih tepat karena SD memakai satuan masing-masing variabel (transaksi, menit, juta rupiah), sedangkan CV berupa persen tanpa satuan sehingga bisa dibandingkan.
+- **Nilai ekstrem:** ada, terlihat di histogram dan box plot.
+  - Jumlah_Transaksi: Obs 8 (145) dan Obs 23 (12).
+  - Waktu_Proses: Obs 12 (88 menit) dan Obs 26 (3,5 menit).
+  - Nilai_Transaksi: Obs 17 (9,8 juta) dan Obs 28 (0,12 juta).
+  
+## Bivariate Analysis
+
+**1. Ringkasan per kelompok (berdasarkan Kanal).**
+
+```{r s2-bivariat-tabel}
+df_long %>%
+  group_by(Variabel, Kanal) %>%
+  summarise(Mean = mean(Nilai), Median = median(Nilai), SD = sd(Nilai), .groups = "drop") %>%
+  kable(digits = 2, caption = "Mean, Median, dan SD per Kanal") %>%
+  kable_styling(bootstrap_options = c("hover", "condensed"), full_width = FALSE) %>%
+  collapse_rows(columns = 1, valign = "middle")
+```
+
+**2. Bar chart rata-rata Jumlah_Transaksi per Kanal.** Garis hitam = mean ± SD.
+
+```{r s2-bivariat-bar}
+rata_kanal <- df %>%
+  group_by(Kanal) %>%
+  summarise(Mean = mean(Jumlah_Transaksi), SD = sd(Jumlah_Transaksi), .groups = "drop")
+
+ggplot(rata_kanal, aes(x = Kanal, y = Mean, fill = Kanal)) +
+  geom_col(width = 0.55, show.legend = FALSE) +
+  geom_errorbar(aes(ymin = Mean - SD, ymax = Mean + SD), width = 0.15, linewidth = 0.8) +
+  geom_text(aes(label = round(Mean, 1)), vjust = 1.8, color = "white",
+            fontface = "bold", size = 5) +
+  scale_fill_manual(values = warna_kanal) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+  labs(title = "Rata-rata Jumlah Transaksi per Kanal",
+       x = "Kanal", y = "Rata-rata jumlah transaksi") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"), panel.grid.major.x = element_blank())
+```
+
+**3. Box plot Waktu_Proses_Menit per Kanal.** Label = outlier IQR pada seluruh data.
+
+```{r s2-bivariat-box-waktu}
+ggplot(df, aes(x = Kanal, y = Waktu_Proses_Menit, fill = Kanal)) +
+  geom_boxplot(width = 0.5, alpha = 0.75, outlier.shape = NA, show.legend = FALSE) +
+  geom_jitter(aes(color = Kanal), width = 0.08, size = 2.2, alpha = 0.8, show.legend = FALSE) +
+  geom_text(data = filter(df, out_Waktu_Proses_Menit), aes(label = paste0("Obs ", Obs)),
+            hjust = -0.3, color = "#E63946", size = 3.5) +
+  scale_fill_manual(values = warna_kanal) +
+  scale_color_manual(values = warna_kanal) +
+  labs(title = "Waktu Proses berdasarkan Kanal",
+       x = "Kanal", y = "Waktu proses (menit)") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"))
+```
+
+**4. Box plot Nilai_Transaksi_Juta_Rp per Jenis_Layanan.**
+
+```{r s2-bivariat-box-nilai}
+ggplot(df, aes(x = Jenis_Layanan, y = Nilai_Transaksi_Juta_Rp, fill = Jenis_Layanan)) +
+  geom_boxplot(width = 0.5, alpha = 0.75, outlier.shape = NA, show.legend = FALSE) +
+  geom_jitter(aes(color = Jenis_Layanan), width = 0.08, size = 2.2, alpha = 0.8,
+              show.legend = FALSE) +
+  geom_text(data = filter(df, out_Nilai_Transaksi_Juta_Rp), aes(label = paste0("Obs ", Obs)),
+            hjust = -0.3, color = "#E63946", size = 3.5) +
+  scale_fill_manual(values = warna_layanan) +
+  scale_color_manual(values = warna_layanan) +
+  labs(title = "Nilai Transaksi berdasarkan Jenis Layanan",
+       x = "Jenis layanan", y = "Nilai transaksi (juta Rp)") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"))
+```
+
+**5. Scatter plot Jumlah_Transaksi vs Nilai_Transaksi_Juta_Rp.** Garis = regresi linear. Label = observasi outlier.
+
+```{r s2-bivariat-scatter-nilai}
+ggplot(df, aes(x = Jumlah_Transaksi, y = Nilai_Transaksi_Juta_Rp)) +
+  geom_smooth(method = "lm", formula = y ~ x, color = "#264653", fill = "#264653", alpha = 0.15) +
+  geom_point(color = "#E76F51", size = 3, alpha = 0.85) +
+  geom_text(data = filter(df, out_Jumlah_Transaksi | out_Nilai_Transaksi_Juta_Rp),
+            aes(label = paste0("Obs ", Obs)), vjust = -0.9, color = "#E63946", size = 3.5) +
+  labs(title = "Jumlah Transaksi vs Nilai Transaksi",
+       x = "Jumlah transaksi", y = "Nilai transaksi (juta Rp)") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"))
+```
+
+**6. Scatter plot Jumlah_Transaksi vs Waktu_Proses_Menit.**
+
+```{r s2-bivariat-scatter-waktu}
+ggplot(df, aes(x = Jumlah_Transaksi, y = Waktu_Proses_Menit)) +
+  geom_smooth(method = "lm", formula = y ~ x, color = "#264653", fill = "#264653", alpha = 0.15) +
+  geom_point(color = "#2A9D8F", size = 3, alpha = 0.85) +
+  geom_text(data = filter(df, out_Jumlah_Transaksi | out_Waktu_Proses_Menit),
+            aes(label = paste0("Obs ", Obs)), vjust = -0.9, color = "#E63946", size = 3.5) +
+  labs(title = "Jumlah Transaksi vs Waktu Proses",
+       x = "Jumlah transaksi", y = "Waktu proses (menit)") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"))
+
+# Ringkasan kekuatan dan arah hubungan
+tibble(Hubungan = c("Jumlah vs Nilai", "Jumlah vs Waktu"),
+       r = c(cor(df$Jumlah_Transaksi, df$Nilai_Transaksi_Juta_Rp),
+             cor(df$Jumlah_Transaksi, df$Waktu_Proses_Menit)),
+       Slope = c(unname(coef(lm(Nilai_Transaksi_Juta_Rp ~ Jumlah_Transaksi, data = df))[2]),
+                 unname(coef(lm(Waktu_Proses_Menit ~ Jumlah_Transaksi, data = df))[2]))) %>%
+  mutate(R2 = r^2) %>%
+  kable(digits = 3, caption = "Korelasi (r), Slope Regresi, dan R²") %>%
+  kable_styling(full_width = FALSE)
+```
+
+**Interpretasi.**
+
+- **Rata-rata jumlah transaksi Online vs Offline:** Online tidak lebih tinggi. Rata-ratanya 72,87 (Online) vs 74,80 (Offline), median 71 vs 74, selisihnya kecil. Spread Online lebih lebar (SD 29,26 vs 19,58) karena Obs 8 (145) dan Obs 23 (12) sama-sama berasal dari Online.
+- **Distribusi waktu proses:** pusatnya mirip (median Online 31,8 vs Offline 29,7), tetapi sebaran Offline lebih lebar (SD 16,68 vs 9,40; IQR 14,25 vs 8,75) karena Obs 12 (88 menit). Mean Offline (34,72) jadi lebih tinggi dari Online (30,59) hanya karena nilai itu.
+- **Nilai transaksi relatif lebih tinggi:** **Premium**. Mediannya 3,30 vs Express 3,06 dan Reguler 2,93. Mean Premium (3,60) terdorong Obs 17 (9,8 juta); tanpa Obs 17 dan 28 mean-nya 3,27 dan tetap tertinggi.
+- **Jumlah vs nilai transaksi:** cenderung **positif tetapi sangat lemah** (r = 0,11). Tambahan 1 transaksi hanya diikuti kenaikan nilai sekitar 0,007 juta.
+- **Jumlah vs waktu proses:** cenderung **negatif dan lemah–sedang** (r = −0,36). Semakin banyak transaksi, waktu proses cenderung sedikit lebih singkat (sekitar 0,2 menit per tambahan transaksi).
+- **Observasi menyimpang:** Obs 8 dan 23 (jumlah transaksi ekstrem), Obs 12 dan 26 (waktu proses ekstrem), serta Obs 17 dan 28 (nilai transaksi ekstrem). Keenamnya berada jauh dari pola garis tren.
+
+## Multivariate Analysis
+
+**1. Scatter plot multivariate.** Warna = Kanal, ukuran titik = Waktu_Proses_Menit, garis = regresi per kanal.
+
+```{r s2-multivariat-scatter}
+ggplot(df, aes(x = Jumlah_Transaksi, y = Nilai_Transaksi_Juta_Rp)) +
+  geom_smooth(aes(color = Kanal), method = "lm", formula = y ~ x, se = FALSE, linewidth = 1) +
+  geom_point(aes(color = Kanal, size = Waktu_Proses_Menit), alpha = 0.7) +
+  scale_color_manual(values = warna_kanal) +
+  scale_size_continuous(range = c(2, 9)) +
+  labs(title = "Jumlah vs Nilai Transaksi menurut Kanal dan Waktu Proses",
+       x = "Jumlah transaksi", y = "Nilai transaksi (juta Rp)",
+       color = "Kanal", size = "Waktu proses (menit)") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"))
+
+# Kekuatan (r) dan kemiringan garis per kanal
+df %>%
+  group_by(Kanal) %>%
+  summarise(r = cor(Jumlah_Transaksi, Nilai_Transaksi_Juta_Rp),
+            Slope = cov(Jumlah_Transaksi, Nilai_Transaksi_Juta_Rp) / var(Jumlah_Transaksi),
+            .groups = "drop") %>%
+  kable(digits = 3, caption = "Hubungan Jumlah vs Nilai Transaksi per Kanal") %>%
+  kable_styling(full_width = FALSE)
+```
+
+**2. Box plot multivariate: Waktu_Proses_Menit menurut Jenis_Layanan dan Kanal.**
+
+```{r s2-multivariat-box}
+ggplot(df, aes(x = Jenis_Layanan, y = Waktu_Proses_Menit, fill = Kanal)) +
+  geom_boxplot(position = position_dodge(width = 0.8), width = 0.7, alpha = 0.75,
+               outlier.shape = NA) +
+  geom_point(position = position_jitterdodge(jitter.width = 0.1, dodge.width = 0.8),
+             shape = 21, color = "grey20", size = 2.2, alpha = 0.85) +
+  scale_fill_manual(values = warna_kanal) +
+  labs(title = "Waktu Proses menurut Jenis Layanan dan Kanal",
+       x = "Jenis layanan", y = "Waktu proses (menit)", fill = "Kanal") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"))
+
+# Ringkasan tiap kombinasi (n kecil, hati-hati menafsirkan)
+df %>%
+  group_by(Jenis_Layanan, Kanal) %>%
+  summarise(n = n(), Median = median(Waktu_Proses_Menit),
+            IQR = IQR(Waktu_Proses_Menit), Min = min(Waktu_Proses_Menit),
+            Maks = max(Waktu_Proses_Menit), .groups = "drop") %>%
+  kable(digits = 2, caption = "Waktu Proses per Kombinasi Layanan dan Kanal") %>%
+  kable_styling(full_width = FALSE)
+```
+
+**3. Line chart Jumlah_Transaksi dan Waktu_Proses_Menit per Tanggal.** Dibuat dua panel dengan skala Y terpisah; garis putus-putus = tren linear.
+
+```{r s2-multivariat-line, fig.height=6}
+df %>%
+  select(Tanggal, Jumlah_Transaksi, Waktu_Proses_Menit) %>%
+  pivot_longer(-Tanggal, names_to = "Variabel", values_to = "Nilai") %>%
+  mutate(Variabel = factor(Variabel, levels = c("Jumlah_Transaksi", "Waktu_Proses_Menit"),
+                           labels = c("Jumlah Transaksi", "Waktu Proses (menit)"))) %>%
+  ggplot(aes(x = Tanggal, y = Nilai, color = Variabel)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, linetype = "dashed",
+              color = "grey30", linewidth = 0.7) +
+  facet_wrap(~ Variabel, ncol = 1, scales = "free_y") +
+  scale_color_manual(values = warna_var) +
+  scale_x_date(date_breaks = "5 days", date_labels = "%d/%m") +
+  labs(title = "Perubahan Jumlah Transaksi dan Waktu Proses Harian",
+       x = "Tanggal (Januari 2026)", y = "Nilai (satuan sesuai panel)") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"), legend.position = "none")
+
+# Arah dan kekuatan tren terhadap waktu (nomor hari)
+tibble(Variabel = c("Jumlah Transaksi", "Waktu Proses (menit)"),
+       Slope_per_hari = c(unname(coef(lm(Jumlah_Transaksi ~ Obs, data = df))[2]),
+                          unname(coef(lm(Waktu_Proses_Menit ~ Obs, data = df))[2])),
+       r_dengan_waktu = c(cor(df$Jumlah_Transaksi, df$Obs),
+                          cor(df$Waktu_Proses_Menit, df$Obs))) %>%
+  kable(digits = 3, caption = "Tren Harian") %>%
+  kable_styling(full_width = FALSE)
+```
+
+**4. Correlation heatmap.**
+
+```{r s2-multivariat-heatmap, fig.width=6, fig.height=5}
+kor <- cor(df[num_vars])
+rownames(kor) <- colnames(kor) <- c("Jumlah", "Waktu", "Nilai")
+
+corrplot::corrplot(kor, method = "color", addCoef.col = "black",
+                   col = colorRampPalette(c("#E76F51", "white", "#4361EE"))(200),
+                   tl.col = "black", tl.cex = 1.1, number.cex = 1.2,
+                   cl.lim = c(-1, 1), title = "Korelasi antar Variabel Numerik",
+                   mar = c(0, 0, 2, 0))
+```
+
+**Interpretasi.**
+
+- **Pola jumlah vs nilai Online vs Offline:** arahnya sama-sama positif dan lemah. Online r = 0,28 (+0,004 juta per transaksi), Offline r = 0,11 (+0,011 juta per transaksi). Online sedikit lebih konsisten, sedangkan garis Offline lebih curam tetapi ditarik oleh Obs 17 (9,8 juta). Polanya tidak berbeda tajam.
+- **Waktu proses per kombinasi (median):**
+  - Express: Offline 42,7 menit, Online 28,6 menit.
+  - Premium: Offline 26,9 menit, Online 29,4 menit.
+  - Reguler: Offline 29,7 menit, Online 36,3 menit.
+
+  Express Offline paling lambat (ada Obs 12 = 88 menit) dan Premium Offline paling cepat. Tiap kombinasi hanya 5 observasi, jadi ini gambaran awal, bukan kesimpulan pasti.
+- **Tren jumlah transaksi:** **meningkat**, rata-rata sekitar +1,4 transaksi per hari (r = 0,51 dengan waktu).
+- **Tren waktu proses:** **menurun**, rata-rata sekitar −0,94 menit per hari (r = −0,61 dengan waktu). Artinya proses makin cepat selama periode pengamatan.
+- **Korelasi paling kuat:** Jumlah–Waktu dengan r = −0,36 (negatif, lemah–sedang): makin banyak transaksi, waktu proses cenderung lebih singkat. Jumlah–Nilai (r = 0,11) dan Waktu–Nilai (r = −0,20) lebih lemah.
+- **Cukup untuk sebab-akibat?** Tidak. Korelasi hanya menunjukkan hubungan, bukan penyebab. Jumlah transaksi dan waktu proses sama-sama bergerak mengikuti waktu (satu naik, satu turun), sehingga bisa tampak berkaitan padahal ada faktor lain. Pembuktian sebab-akibat membutuhkan eksperimen atau analisis yang mengontrol faktor lain.
+
+## Outlier, Anomaly Detection, dan Standardisasi
+
+**1. Batas outlier metode IQR.**
+
+```{r s2-outlier-iqr}
+iqr_tbl <- df_long %>%
+  group_by(Variabel) %>%
+  summarise(Q1 = unname(quantile(Nilai, 0.25)),
+            Q3 = unname(quantile(Nilai, 0.75)),
+            IQR = Q3 - Q1,
+            Lower = Q1 - 1.5 * IQR,
+            Upper = Q3 + 1.5 * IQR,
+            .groups = "drop")
+
+iqr_tbl %>%
+  kable(digits = 3, caption = "Q1, Q3, IQR, dan Batas Outlier") %>%
+  kable_styling(bootstrap_options = c("hover", "condensed"), full_width = FALSE)
+```
+
+**2. Observasi di luar batas IQR.**
+
+```{r s2-outlier-daftar}
+df_long %>%
+  left_join(iqr_tbl, by = "Variabel") %>%
+  filter(Nilai < Lower | Nilai > Upper) %>%
+  transmute(Variabel, Obs, Tanggal = format(Tanggal, "%d-%m-%Y"), Kanal, Jenis_Layanan,
+            Nilai, Posisi = if_else(Nilai > Upper, "Di atas batas atas", "Di bawah batas bawah")) %>%
+  arrange(Variabel, Obs) %>%
+  kable(caption = "Outlier Menurut Metode IQR") %>%
+  kable_styling(bootstrap_options = c("hover", "condensed"), full_width = FALSE)
+```
+
+**3. Standardisasi z-score.** Setelah standardisasi, mean = 0 dan SD = 1 pada setiap variabel. Observasi dengan |z| > 2 ditandai "perlu diperhatikan" dan |z| > 3 "ekstrem".
+
+```{r s2-outlier-z}
+# Tambahkan kolom z-score (nilai asli tidak diubah)
+df <- df %>%
+  mutate(across(all_of(num_vars), ~ as.numeric(scale(.x)), .names = "z_{.col}"))
+
+# Cek: mean harus 0 dan SD harus 1
+df %>%
+  summarise(across(starts_with("z_"), list(Mean = mean, SD = sd))) %>%
+  pivot_longer(everything(), names_to = c("Variabel", "Ukuran"),
+               names_pattern = "z_(.*)_(Mean|SD)", values_to = "Nilai") %>%
+  pivot_wider(names_from = Ukuran, values_from = Nilai) %>%
+  kable(digits = 3, caption = "Pengecekan Hasil Standardisasi") %>%
+  kable_styling(full_width = FALSE)
+
+# Status z-score tiap observasi
+df_z <- df_long %>%
+  group_by(Variabel) %>%
+  mutate(z = as.numeric(scale(Nilai)),
+         Status = case_when(abs(z) > 3 ~ "Ekstrem (|z| > 3)",
+                            abs(z) > 2 ~ "Perlu diperhatikan (|z| > 2)",
+                            TRUE ~ "Normal")) %>%
+  ungroup()
+
+z_tbl <- df_z %>%
+  filter(Status != "Normal") %>%
+  arrange(Variabel, desc(abs(z))) %>%
+  transmute(Variabel, Obs, Tanggal = format(Tanggal, "%d-%m-%Y"), Nilai, z = round(z, 2), Status)
+
+z_tbl %>%
+  kable(caption = "Observasi dengan |z| > 2") %>%
+  kable_styling(bootstrap_options = c("hover", "condensed"), full_width = FALSE) %>%
+  row_spec(which(z_tbl$Status == "Ekstrem (|z| > 3)"), bold = TRUE, background = "#FDE2E4")
+```
+
+**4. Ringkasan jumlah outlier: IQR vs z-score.**
+
+```{r s2-outlier-ringkas}
+df_z %>%
+  group_by(Variabel) %>%
+  mutate(out_iqr = flag_iqr(Nilai)) %>%
+  summarise(Metode_IQR     = sum(out_iqr),
+            Z_lebih_2      = sum(abs(z) > 2),
+            Z_lebih_3      = sum(abs(z) > 3),
+            IQR_dan_Z2     = sum(out_iqr & abs(z) > 2),
+            .groups = "drop") %>%
+  kable(caption = "Jumlah Outlier per Variabel dan Metode") %>%
+  kable_styling(bootstrap_options = c("hover", "condensed"), full_width = FALSE)
+```
+
+**5. Box plot pendukung.** Garis putus-putus = batas bawah dan batas atas IQR. Titik merah = outlier.
+
+```{r s2-outlier-box, fig.width=11, fig.height=4.5}
+label_out <- df_long %>%
+  group_by(Variabel) %>%
+  mutate(out = flag_iqr(Nilai)) %>%
+  ungroup() %>%
+  filter(out)
+
+ggplot(df_long, aes(x = "", y = Nilai, fill = Variabel)) +
+  geom_hline(data = iqr_tbl, aes(yintercept = Lower), linetype = "dashed", color = "grey40") +
+  geom_hline(data = iqr_tbl, aes(yintercept = Upper), linetype = "dashed", color = "grey40") +
+  geom_boxplot(width = 0.5, alpha = 0.8, outlier.shape = NA, show.legend = FALSE) +
+  geom_jitter(aes(color = Variabel), width = 0.08, size = 2, alpha = 0.7, show.legend = FALSE) +
+  geom_point(data = label_out, color = "#E63946", size = 3.5) +
+  geom_text(data = label_out,
+            aes(label = paste0("Obs ", Obs, " (", format(Tanggal, "%d/%m"), ")")),
+            hjust = -0.15, color = "#E63946", size = 3.3) +
+  scale_fill_manual(values = warna_var) +
+  scale_color_manual(values = warna_var) +
+  scale_x_discrete(expand = expansion(add = c(0.6, 1.4))) +
+  facet_wrap(~ Variabel, scales = "free_y", nrow = 1) +
+  labs(title = "Identifikasi Outlier pada Variabel Numerik",
+       subtitle = "Garis putus-putus = batas IQR; label = nomor observasi (tanggal)",
+       x = NULL, y = "Nilai") +
+  theme_minimal(base_size = 11) +
+  theme(plot.title = element_text(face = "bold"))
+```
+
+**6. Tinjauan anomali operasional.** Setiap nilai ekstrem dibandingkan dengan hari-hari di sekitarnya:
+
+| Obs (Tanggal) | Variabel | Nilai | Hari sekitarnya | Dugaan |
+|---|---|---|---|---|
+| 8 (08/01) | Jumlah transaksi | 145 | 57 dan 70 | Lonjakan lebih dari dua kali lipat, kemungkinan promo atau event |
+| 23 (23/01) | Jumlah transaksi | 12 | 85 dan 89 | Anjlok mendadak, kemungkinan gangguan sistem atau data tidak lengkap |
+| 12 (12/01) | Waktu proses | 88 menit | 33 dan 37 menit | Hambatan operasional (antrean atau gangguan), terjadi di Offline Express |
+| 26 (26/01) | Waktu proses | 3,5 menit | 27 dan 22 menit | Terlalu cepat dan tidak wajar, kemungkinan salah input |
+| 17 (17/01) | Nilai transaksi | 9,8 juta | 3,3 dan 3,0 juta | Transaksi besar tunggal atau salah input |
+| 28 (28/01) | Nilai transaksi | 0,12 juta | 3,7 dan 4,2 juta | Kemungkinan refund, transaksi gagal, atau salah satuan |
+
+**7. Dampak outlier (simulasi, data asli tidak dihapus).** Outlier IQR dikeluarkan sementara hanya untuk melihat pengaruhnya.
+
+```{r s2-outlier-dampak}
+# Mean, SD, dan median: semua data vs tanpa outlier IQR
+df_long %>%
+  group_by(Variabel) %>%
+  summarise(Mean_semua   = mean(Nilai),   Mean_tanpa   = mean(Nilai[!flag_iqr(Nilai)]),
+            SD_semua     = sd(Nilai),     SD_tanpa     = sd(Nilai[!flag_iqr(Nilai)]),
+            Median_semua = median(Nilai), Median_tanpa = median(Nilai[!flag_iqr(Nilai)]),
+            .groups = "drop") %>%
+  kable(digits = 2, caption = "Pengaruh Outlier pada Mean, SD, dan Median") %>%
+  kable_styling(bootstrap_options = c("hover", "condensed"), full_width = FALSE)
+
+# Korelasi: semua data vs tanpa observasi outlier (n = 24)
+kor_semua <- cor(df[num_vars])
+kor_tanpa <- cor(filter(df, !any_out)[num_vars])
+
+tibble(Pasangan = c("Jumlah–Waktu", "Jumlah–Nilai", "Waktu–Nilai"),
+       r_semua  = c(kor_semua[1, 2], kor_semua[1, 3], kor_semua[2, 3]),
+       r_tanpa_outlier = c(kor_tanpa[1, 2], kor_tanpa[1, 3], kor_tanpa[2, 3])) %>%
+  kable(digits = 3, caption = "Pengaruh Outlier pada Korelasi") %>%
+  kable_styling(full_width = FALSE)
+```
+
+**Interpretasi.**
+
+- **Jumlah outlier:** 2 per variabel menurut IQR (total 6 observasi). Z-score |z| > 2 memberi hasil sama. Beda baru muncul di |z| > 3: Jumlah 0, Waktu 1, Nilai 1. Penyebabnya, mean dan SD pada z-score ikut tertarik outlier, sedangkan IQR berbasis kuartil yang tahan ekstrem.
+- **Lokasi outlier:** Jumlah pada Obs 8 (08/01) dan 23 (23/01); Waktu pada Obs 12 (12/01) dan 26 (26/01); Nilai pada Obs 17 (17/01) dan 28 (28/01).
+- **Manfaat standardisasi:** z-score membuat semua variabel tanpa satuan (mean 0, SD 1), sehingga transaksi, menit, dan juta rupiah bisa dibandingkan.
+- **Outlier = anomali?** Tidak otomatis. Outlier jauh secara statistik, sedangkan anomali janggal menurut konteks. Obs 8 (145 transaksi) bisa sah karena promo, tetapi Obs 26 (3,5 menit) dan Obs 28 (0,12 juta) lebih mencurigakan.
+- **Dampak outlier:** SD paling terpengaruh (Waktu 13,47 → 6,99; Nilai 1,45 → 0,51), mean sedikit, median tidak berubah. Korelasi paling terdampak: Jumlah–Waktu −0,36 → −0,95, Jumlah–Nilai 0,11 → 0,89. Outlier menyamarkan hubungan yang sebenarnya cukup kuat.
+- **Dihapus atau tidak?** **Dipertahankan dan ditandai**, lalu diverifikasi ke sumber data. Hanya yang terbukti salah input yang dikoreksi. Menghapus 6 dari 30 observasi (20%) membuang terlalu banyak informasi; lebih aman melaporkan hasil dengan dan tanpa outlier serta memakai median dan IQR.
+
+## Business Insight dan Critical Thinking
+
+```{r s2-insight-kanal}
+# Indikator kinerja per kanal (median dipakai karena tahan outlier)
+df %>%
+  group_by(Kanal) %>%
+  summarise(Total_Transaksi = sum(Jumlah_Transaksi),
+            Median_Jumlah   = median(Jumlah_Transaksi),
+            Median_Waktu    = median(Waktu_Proses_Menit),
+            IQR_Waktu       = IQR(Waktu_Proses_Menit),
+            Median_Nilai    = median(Nilai_Transaksi_Juta_Rp),
+            IQR_Nilai       = IQR(Nilai_Transaksi_Juta_Rp),
+            .groups = "drop") %>%
+  kable(digits = 2, caption = "Indikator Kinerja per Kanal") %>%
+  kable_styling(bootstrap_options = c("hover", "condensed"), full_width = FALSE)  
+```
+
+**1. Gambaran umum 30 hari.** Perusahaan mencatat 2.215 transaksi, rata-rata sekitar 74 per hari (median 72). Aktivitasnya membaik: jumlah transaksi naik dari rata-rata sekitar 49 per hari pada 5 hari pertama menjadi sekitar 100 pada 5 hari terakhir, sementara waktu proses turun dari sekitar 42 menit menjadi 18 menit. Nilai transaksi stabil di sekitar 3,1 juta (median 3,13), kecuali beberapa nilai ekstrem (Obs 8, 12, 17, 23, 26, 28) yang perlu diverifikasi.
+
+**2. Kanal dengan performa lebih baik.** Selisihnya kecil dan **tidak ada pemenang mutlak**. Offline sedikit unggul pada volume (total 1.122 vs 1.093 transaksi; median 74 vs 71 per hari), nilai (median 3,22 vs 3,13 juta), dan waktu proses (median 29,7 vs 31,8 menit). Online lebih **konsisten**: sebaran waktu proses (IQR 8,75 vs 14,25) dan nilai transaksi (IQR 0,58 vs 0,93) lebih sempit. Indikator yang dipakai: total dan median jumlah transaksi, median waktu proses, median nilai transaksi, dan IQR sebagai ukuran kestabilan. Bila prioritasnya volume dan nilai, Offline sedikit lebih baik; bila prioritasnya kestabilan layanan, Online lebih baik.
+
+**3. Apakah jumlah transaksi naik = kinerja naik?** Tidak selalu. Hubungan jumlah dan nilai transaksi sangat lemah (r = 0,11), jadi transaksi lebih banyak tidak otomatis menghasilkan nilai lebih besar. Contohnya Obs 8: jumlah melonjak 145, tetapi nilai transaksinya 3,16 juta, hampir sama dengan rata-rata 3,18 juta. Kinerja juga perlu dilihat dari waktu proses, nilai transaksi, dan kepuasan pelanggan, bukan jumlah saja.
+
+**4. Dampak waktu proses yang terlalu tinggi.**
+- **Operasional:** antrean menumpuk, beban kerja dan biaya naik, kapasitas terserap sehingga transaksi lain terhambat.
+- **Pelanggan:** menunggu lebih lama menurunkan kepuasan dan bisa memicu pelanggan berpindah atau membatalkan transaksi.
+- Contoh: Obs 12 (88 menit) hampir tiga kali lipat median (30,1 menit).
+
+**5. Rekomendasi strategis.**
+
+1. **Audit dan validasi data.** Verifikasi 6 observasi ekstrem ke sumber data (terutama Obs 26, 28, dan 17), lalu pasang aturan validasi input agar nilai tidak wajar terdeteksi sejak awal.
+2. **Jaga tren percepatan waktu proses.** Waktu proses turun sekitar 0,94 menit per hari. Pertahankan dengan batas waktu standar (SLA) dan peringatan otomatis, serta selidiki Express Offline yang median-nya 42,7 menit, jauh di atas Express Online (28,6 menit).
+3. **Siapkan kapasitas untuk lonjakan dan penurunan.** Cari penyebab Obs 8 (145 transaksi, kemungkinan promo) dan Obs 23 (12 transaksi, kemungkinan gangguan), lalu siapkan rencana staf dan sistem untuk keduanya.
+4. **Ukur kinerja secara menyeluruh.** Pantau jumlah, waktu proses, dan nilai transaksi bersama-sama dengan median dan IQR, bukan jumlah saja. Pertimbangkan juga memperkuat layanan Premium karena median nilainya tertinggi (3,30 juta).
+
+# Daftar Pustaka
+
+- Diez, D., Çetinkaya-Rundel, M., & Barr, C. D. (2019). *OpenIntro Statistics* (4th ed.). OpenIntro.
+- Peck, R., & Olsen, C. (2021). *Introduction to Statistics and Data Analysis*. Cengage Learning.
+- Wickham, H., Çetinkaya-Rundel, M., & Grolemund, G. (2023). *R for Data Science* (2nd ed.). O'Reilly Media.

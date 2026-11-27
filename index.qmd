@@ -1,51 +1,61 @@
 ---
-# title: "Kata Pengantar"
-author: "Bakti Siregar, M.Sc."
-description: "Deskripsi Singkat"
+author: "Valentino Euro Pratama Miftakhul Huda"
+description: "Catatan belajar Pengantar Statistika menggunakan R dan Quarto"
 ---
 
 # Kata Pengantar {.unnumbered}
 
-Dengan mengucap syukur kepada Tuhan Yang Maha Esa, saya sangat senang dapat mempersembahkan eBook **"Quarto Template"** kepada para pembaca dan pengguna. eBook ini disusun sebagai panduan praktis untuk membantu mahasiswa, dosen, peneliti, serta praktisi dalam memanfaatkan Quarto sebagai salah satu perangkat untuk menyusun, mengelola, dan menerbitkan dokumen secara profesional.
+Puji syukur saya panjatkan kepada Tuhan Yang Maha Esa atas terselesaikannya eBook **"Statistics"** ini. Buku ini saya susun sebagai bagian dari perjalanan belajar saya di mata kuliah Pengantar Statistika, dengan harapan dapat menjadi catatan yang rapi sekaligus panduan praktis bagi teman-teman mahasiswa yang sedang mempelajari hal yang sama.
 
-Quarto merupakan perangkat *open-source scientific and technical publishing* yang memungkinkan pengguna mengintegrasikan teks, kode pemrograman, hasil analisis, visualisasi data, serta berbagai elemen pendukung lainnya ke dalam satu dokumen. Dengan Quarto, proses penulisan dan publikasi dapat dilakukan secara lebih terstruktur, reproducible, dan efisien dalam berbagai format keluaran, seperti HTML, PDF, Microsoft Word, serta format publikasi lainnya.
+Isi buku ini berangkat dari materi perkuliahan dan latihan praktikum yang saya kerjakan, kemudian saya rangkum dengan bahasa yang sederhana. Di dalamnya, statistika tidak hanya dibahas sebagai teori, tetapi juga dipraktikkan langsung menggunakan bahasa pemrograman **R**. Mulai dari mengenal perintah dasar R, mengolah data, menghitung ukuran statistik, hingga menyajikan hasil analisis dalam bentuk tabel dan grafik.
 
-Contoh sitasi: tuliskan `[@xie2015]` untuk merujuk entri `xie2015` di `references/book.bib`. Pada hasil render, sitasinya tampil seperti ini [@xie2015].
+Buku ini ditulis dan diterbitkan menggunakan **Quarto**, sebuah perangkat *open-source scientific and technical publishing* yang memungkinkan teks, kode, hasil analisis, dan visualisasi digabung dalam satu dokumen. Dengan cara ini, setiap hasil yang ditampilkan dapat ditelusuri kembali dari kode yang menghasilkannya, sehingga proses belajar menjadi lebih jelas dan dapat diulang oleh siapa saja.
 
-Melalui eBook ini, pembaca akan diperkenalkan pada penggunaan template Quarto, mulai dari pengenalan struktur proyek, pengaturan konfigurasi, penulisan dokumen menggunakan Markdown, integrasi kode pemrograman, pengelolaan referensi, hingga proses *rendering* menjadi dokumen yang siap digunakan dan dipublikasikan.
+Saya menyadari bahwa saya masih dalam tahap belajar, sehingga buku ini tentu belum sempurna. Mungkin masih ada penjelasan yang kurang tepat, kurang lengkap, atau kurang nyaman dibaca. Karena itu, kritik dan saran dari pembaca sangat saya harapkan untuk perbaikan di kemudian hari.
 
-Materi disusun secara bertahap agar mudah dipahami dan dipraktikkan, termasuk oleh pengguna yang baru pertama kali mengenal Quarto. Template dan contoh yang disajikan diharapkan dapat menjadi referensi dalam mengembangkan berbagai kebutuhan dokumentasi akademik, laporan penelitian, modul pembelajaran, buku elektronik, maupun publikasi berbasis data.
+Akhir kata, semoga eBook ini bermanfaat bagi pembaca dan dapat menjadi teman belajar yang menyenangkan dalam memahami statistika.
 
-Saya berharap eBook ini dapat memberikan manfaat nyata dalam mendukung peningkatan literasi digital, produktivitas akademik, dan penerapan praktik penulisan ilmiah yang modern. Lebih dari sekadar panduan teknis, eBook ini diharapkan dapat mendorong pembaca untuk mengeksplorasi berbagai kemampuan Quarto dan mengembangkan template sesuai dengan kebutuhan masing-masing.
-
-Saya menyadari bahwa eBook ini masih memiliki ruang untuk penyempurnaan. Oleh karena itu, kritik, saran, dan masukan dari para pembaca sangat diharapkan sebagai bahan evaluasi untuk pengembangan edisi berikutnya.
-
-Akhir kata, semoga eBook ini dapat menjadi referensi yang bermanfaat dan memberikan kontribusi positif bagi dunia pendidikan, penelitian, dan pengembangan ilmu pengetahuan.
-
-**Bakti Siregar, M.Sc.**  
+**Valentino Euro Pratama Miftakhul Huda**  
 Penulis
 
+## Penulis
 
-## Penulis 
+::: {.author-card}
 
-![Foto Bakti Siregar, M.Sc.](images/author/Bakti.png){.author-portrait width=1.5in fig-align="right" fig-pos="H"}
+::: {.author-photo-wrap}
+![](images/author/Foto.jpg){.author-photo fig-alt="Foto Valentino Euro Pratama Miftakhul Huda"}
+:::
 
-**[Bakti Siregar, M.Sc., CDS](https://www.linkedin.com/in/dsciencelabs/)** bekerja sebagai Dosen di Prodi Sains Data Institut Teknologi Sains Bandung. Beliau adalah meraih gelar Magister-nya dari Departemen Matematika Terapan (Applied Mathematics) National Sun Yat Sen University, Taiwan. Selain mengajar beliau juga pernah bekerja sebagai **Data Scientist Freelance** di perusahaan-perusahaan ternama seperti [JNE](https://www.jne.co.id/id/beranda), [Samora Group](https://www.samoragroup.co.id/home/en), [Pertamina](https://www.pertamina.com/), dan saat ini masih aktif sebagai **Data Scientist Freelance** di [PT. Green City Traffic](PT. Green City Traffic). Beliau memiliki antusiasme khusus dalam mengerjakan proyek (mengajar) Big Data Analytics, Machine Learning, Optimisasi, dan Analisis Time Series di bidang keuangan dan investasi. Keahlian utama yang dimilikinya adalah bahasa pemrograman Statistik seperti R Studio dan Python. Beliau juga sudah terbiasa dalam mengaplikasikan sistem basis data MySQL/NoSQL untuk manajemen data, serta mahir dalam menggunakan tools Big Data seperti Spark dan Hadoop. Beberapa project beliau dapat dilihat di link berikut: [Rpubs](https://rpubs.com/dsciencelabs), [Github](https://github.com/dsciencelabs), [Website](https://dsciencelabs.github.io/web/index.html), dan [Kaggle](https://www.kaggle.com/baktisiregar/code). 
+::: {.author-info}
+[Valentino Euro Pratama Miftakhul Huda]{.author-name}
+
+[Mahasiswa Data Science, Institut Teknologi Sains Bandung (ITSB)]{.author-role}
+
+Ia memiliki ketertarikan pada statistika, analisis data, dan pemrograman, serta sedang mendalami penggunaan R dan Quarto untuk membuat laporan analisis yang rapi dan *reproducible*.
+
+::: {.author-links}
+[LinkedIn](https://www.linkedin.com/in/valentino-euro-pratama-miftakhul-huda/){.author-btn}
+[GitHub](https://github.com/ValentinoEuro){.author-btn}
+[Email](mailto:eurovalentino0@gmail.com){.author-btn}
+:::
+:::
+
+:::
+
+## Ucapan Terima Kasih
+
+Penulisan eBook ini tidak terlepas dari dukungan berbagai pihak. Saya ingin mengucapkan terima kasih kepada:
+
+* **Keluarga** yang selalu memberikan dukungan, doa, dan semangat.
+* **[Bakti Siregar, M.Sc., CDS](https://www.linkedin.com/in/dsciencelabs/)**, dosen pengampu mata kuliah Pengantar Statistika, atas bimbingan, materi, serta template eBook Quarto yang menjadi dasar buku ini.
+* **Teman-teman sekelas dan rekan belajar** yang telah berbagi masukan, diskusi, dan bantuan selama proses pengerjaan.
+* **[Institut Teknologi Sains Bandung (ITSB)](https://itsb.ac.id/)** yang telah menyediakan fasilitas dan lingkungan belajar yang mendukung.
+
+Semoga eBook ini dapat bermanfaat dan memberi manfaat bagi semua yang membacanya.
 
 
-## Ucapan Terima Kasih 
+## Masukan & Saran
 
-Proses penulisan Tempate eBook ini tidak terlepas dari dukungan berbagai pihak. Saya ingin mengucapkan terima kasih kepada:
+Setiap masukan dan tanggapan dari Anda sangat berarti untuk perbaikan eBook ini ke depannya. Bagi pembaca yang ingin menyampaikan kritik, saran, atau koreksi, silakan hubungi saya melalui kontak berikut:
 
-* **Keluarga** yang selalu memberikan dukungan moral dan semangat tanpa henti.
-* **Rekan-rekan dan Kolaborator** yang telah memberikan masukan, saran, dan kritik yang konstruktif.
-* Institusi dan Organisasi, Khususnya **[ITSB](https://itsb.ac.id/)** yang telah menyediakan sumber daya dan fasilitas yang diperlukan selama proses penelitian dan penulisan.
-
-Saya berharap Template eBook ini dapat menjadi referensi yang bermanfaat dan memberikan inspirasi serta pengetahuan baru bagi pembaca. Semoga Ebook ini dapat memenuhi ekspektasi dan kebutuhan para pembaca dan semoga ilmu yang disampaikan dapat bermanfaat bagi semua.
-
-
-## Masukan & Saran 
-
-Semua masukan dan tanggapan Anda sangat berarti bagi kami untuk memperbaiki Ebook Quarto Template ini kedepannya. Bagi para pembaca/pengguna yang ingin menyampaikan masukan dan tanggapan, dipersilahkan melalui kontak dibawah ini!
-
-**Email:** dsciencelabs@outlook.com
+**Email:** eurovalentino0@gmail.com
