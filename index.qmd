@@ -1,6 +1,6 @@
 ---
 author: "Valentino Euro Pratama Miftakhul Huda"
-description: "Catatan belajar Pengantar Statistika menggunakan R dan Quarto"
+description: "Pengantar Statistika menggunakan R dan Quarto"
 ---
 
 # Kata Pengantar {.unnumbered}

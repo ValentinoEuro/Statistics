@@ -1,13 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* =====================================================================
-   TEMA BUKU "STATISTICS"  -  ganti warna cukup di blok :root di bawah
+   TEMA BUKU "STATISTICS"
+   Ganti seluruh warna cukup lewat blok :root di bawah.
    ---------------------------------------------------------------------
-   Palet alternatif (tinggal salin ke :root):
+   Palet alternatif (salin ke :root, sesuaikan juga nilai -rgb):
    - Tosca : --utama: #2a9d8f; --utama-2: #264653; --aksen: #e9c46a;
    - Ungu  : --utama: #7c4dff; --utama-2: #3d5afe; --aksen: #ff6e91;
    - Hijau : --utama: #2e8b57; --utama-2: #1b5e4a; --aksen: #f4a261;
-   (jangan lupa sesuaikan --utama-rgb dan --aksen-rgb dengan warnanya)
    ===================================================================== */
 
 :root {
@@ -24,15 +24,20 @@
   --font-kode: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
 }
 
-/* ===== DASAR ===== */
+/* =====================================================================
+   1. DASAR
+   ===================================================================== */
 html { scroll-behavior: smooth; }
 
 body {
   text-align: justify;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(var(--utama-rgb), 0.14), transparent 38%),
-    radial-gradient(circle at 92% 92%, rgba(var(--aksen-rgb), 0.16), transparent 40%),
+  background-color: #f6f9fd;
+  background-image:
+    radial-gradient(rgba(var(--utama-rgb), 0.10) 1px, transparent 1.4px),
+    radial-gradient(circle at 12% 8%, rgba(var(--utama-rgb), 0.16), transparent 38%),
+    radial-gradient(circle at 92% 92%, rgba(var(--aksen-rgb), 0.18), transparent 40%),
     linear-gradient(180deg, #eef4fb 0%, #fdf6ee 100%);
+  background-size: 26px 26px, auto, auto, auto;
   background-attachment: fixed;
 }
 
@@ -48,6 +53,21 @@ pre { word-break: normal; word-wrap: normal; }
 pre code { white-space: inherit; }
 caption { color: var(--gelap); font-weight: 600; }
 
+mark {
+  background: linear-gradient(transparent 55%, rgba(var(--aksen-rgb), 0.45) 55%);
+  color: inherit;
+  padding: 0 2px;
+}
+kbd {
+  background: #fff;
+  color: var(--gelap);
+  border: 1px solid #cfd8e3;
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-family: var(--font-kode);
+}
+
 /* scrollbar */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--lembut); }
@@ -56,7 +76,9 @@ caption { color: var(--gelap); font-weight: 600; }
   border-radius: 10px;
 }
 
-/* ===== ANIMASI ===== */
+/* =====================================================================
+   2. ANIMASI (definisi)
+   ===================================================================== */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -70,20 +92,63 @@ caption { color: var(--gelap); font-weight: 600; }
   0%, 100% { box-shadow: 0 0 0 7px rgba(var(--utama-rgb), 0.12), 0 10px 24px rgba(0, 40, 70, 0.2); }
   50%      { box-shadow: 0 0 0 11px rgba(var(--aksen-rgb), 0.22), 0 12px 30px rgba(0, 40, 70, 0.28); }
 }
+@keyframes melayang {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes putar { to { transform: rotate(360deg); } }
+@keyframes progres {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes reveal {
+  from { opacity: 0; translate: 0 26px; }
+  to   { opacity: 1; translate: 0 0; }
+}
 
 /* konten halaman muncul halus */
 main.content { animation: fadeUp 0.6s ease both; }
 
-/* ===== KARTU KONTEN (hapus blok ini kalau layout terasa bergeser) ===== */
+/* garis progres membaca di atas halaman (Chrome/Edge saja) */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--utama), var(--utama-2), var(--aksen));
+    transform-origin: left;
+    animation: progres linear both;
+    animation-timeline: scroll(root);
+    z-index: 9999;
+  }
+}
+
+/* elemen muncul halus saat di-scroll (Chrome/Edge saja) */
+@supports (animation-timeline: view()) {
+  .callout, table, blockquote, div.sourceCode, figure, .author-card {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+/* =====================================================================
+   3. KARTU KONTEN (hapus blok ini kalau layout terasa bergeser)
+   ===================================================================== */
 main.content {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.74);
   backdrop-filter: blur(6px);
   border-radius: 22px;
   padding: 1.6rem 2rem 2rem;
   box-shadow: 0 10px 34px rgba(var(--utama-rgb), 0.12);
 }
 
-/* ===== FOTO DI SIDEBAR ===== */
+/* =====================================================================
+   4. FOTO DI SIDEBAR
+   ===================================================================== */
 #quarto-sidebar .sidebar-header::before {
   content: "";
   display: block;
@@ -98,7 +163,9 @@ main.content {
   animation: glowPulse 4s ease-in-out infinite;
 }
 
-/* ===== BANNER JUDUL BAB ===== */
+/* =====================================================================
+   5. BANNER JUDUL BAB
+   ===================================================================== */
 #title-block-header {
   position: relative;
   overflow: hidden;
@@ -138,7 +205,9 @@ main.content {
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
-/* ===== JUDUL ===== */
+/* =====================================================================
+   6. JUDUL
+   ===================================================================== */
 h1:not(.title), h2, h3, h4 { font-family: var(--font-judul); }
 
 h2 {
@@ -160,7 +229,9 @@ h3 {
 h4 { color: var(--utama-2); font-weight: 600; }
 .header-section-number { color: var(--aksen); font-weight: 800; }
 
-/* ===== TEKS & LINK ===== */
+/* =====================================================================
+   7. TEKS, LINK, LIST, RUMUS
+   ===================================================================== */
 main.content p a, main.content li a, main.content td a {
   text-decoration: underline;
   text-decoration-color: rgba(var(--utama-rgb), 0.4);
@@ -192,7 +263,6 @@ blockquote {
 }
 blockquote p:last-child { margin-bottom: 0; }
 
-/* rumus */
 mjx-container[display="true"], .katex-display {
   background: rgba(var(--utama-rgb), 0.07);
   border-left: 4px solid var(--utama);
@@ -201,7 +271,9 @@ mjx-container[display="true"], .katex-display {
   overflow-x: auto;
 }
 
-/* ===== KODE ===== */
+/* =====================================================================
+   8. KODE
+   ===================================================================== */
 div.sourceCode {
   position: relative;
   padding-top: 28px;
@@ -230,12 +302,18 @@ div.sourceCode::before {
 div.sourceCode pre { margin: 0; background: transparent; }
 pre code, code { font-family: var(--font-kode); }
 
-/* kode di dalam kalimat */
 :not(pre) > code {
   color: var(--merah);
   background: #fdecec;
   border-radius: 5px;
   padding: 1px 6px;
+}
+
+/* tombol lipat kode ("Code") */
+details.code-fold > summary {
+  color: var(--utama);
+  font-weight: 600;
+  cursor: pointer;
 }
 
 /* hasil keluaran kode: gaya terminal gelap */
@@ -251,7 +329,9 @@ div.cell-output pre code, .cell-output-stdout pre code {
   background: transparent;
 }
 
-/* ===== TABEL ===== */
+/* =====================================================================
+   9. TABEL
+   ===================================================================== */
 table {
   border-collapse: separate !important;
   border-spacing: 0;
@@ -273,7 +353,9 @@ table tbody tr:nth-child(even) td { background: #f3f7fc; }
 table tbody tr:nth-child(odd) td { background: #ffffff; }
 table tbody tr:hover td { background: #fff1e2; }
 
-/* ===== GRAFIK ===== */
+/* =====================================================================
+   10. GRAFIK
+   ===================================================================== */
 .cell-output-display img,
 .quarto-figure img {
   background: #fff;
@@ -291,7 +373,9 @@ table tbody tr:hover td { background: #fff1e2; }
 }
 figcaption, .figure-caption { color: #666; font-style: italic; }
 
-/* ===== KOTAK PERINGATAN (CALLOUT) ===== */
+/* =====================================================================
+   11. KOTAK PERINGATAN (CALLOUT)
+   ===================================================================== */
 .callout.callout-style-default {
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-left-width: 7px;
@@ -312,7 +396,9 @@ figcaption, .figure-caption { color: #666; font-style: italic; }
 .callout.callout-style-default.callout-caution > .callout-header   { background: linear-gradient(90deg, rgba(129, 114, 179, 0.22), transparent) !important; }
 .callout-title-container { font-family: var(--font-judul); font-weight: 600; }
 
-/* ===== SIDEBAR KIRI ===== */
+/* =====================================================================
+   12. SIDEBAR KIRI, DAFTAR ISI KANAN, NAVIGASI BAB
+   ===================================================================== */
 #quarto-sidebar {
   background: linear-gradient(180deg, var(--lembut), #fdf6ee);
   box-shadow: 4px 0 18px rgba(var(--utama-rgb), 0.1);
@@ -338,7 +424,6 @@ figcaption, .figure-caption { color: #666; font-style: italic; }
   color: var(--gelap);
 }
 
-/* ===== DAFTAR ISI KANAN ===== */
 nav[role="doc-toc"] a, #TOC a { transition: color 0.2s, padding-left 0.2s; }
 nav[role="doc-toc"] a.active, #TOC a.active {
   color: var(--aksen) !important;
@@ -347,7 +432,6 @@ nav[role="doc-toc"] a.active, #TOC a.active {
 }
 nav[role="doc-toc"] a:hover, #TOC a:hover { padding-left: 4px; }
 
-/* ===== NAVIGASI BAB SEBELUM / SESUDAH ===== */
 .nav-page .pagination-link {
   padding: 0.5rem 1rem;
   border-radius: 12px;
@@ -359,13 +443,15 @@ nav[role="doc-toc"] a:hover, #TOC a:hover { padding-left: 4px; }
   box-shadow: 0 6px 14px rgba(var(--utama-rgb), 0.2);
 }
 
-/* ===== KARTU PENULIS ===== */
+/* =====================================================================
+   13. KARTU PENULIS (halaman Kata Pengantar)
+   ===================================================================== */
 .author-card {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 2rem;
-  padding: 1.6rem 1.9rem;
+  gap: 2.2rem;
+  padding: 1.7rem 2rem;
   margin: 1rem 0 1.5rem;
   background: #fff;
   border-radius: 20px;
@@ -389,8 +475,25 @@ nav[role="doc-toc"] a:hover, #TOC a:hover { padding-left: 4px; }
   box-shadow: 0 14px 34px rgba(var(--utama-rgb), 0.28);
 }
 
-.author-photo-wrap { flex: 0 0 150px; position: relative; z-index: 1; }
-.author-photo-wrap figure { margin: 0 !important; }
+/* foto: bingkai warna berputar, seluruhnya melayang pelan */
+.author-photo-wrap {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 150px;
+  width: 150px;
+  height: 150px;
+  animation: melayang 5s ease-in-out infinite;
+}
+.author-photo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: conic-gradient(var(--utama), var(--aksen), var(--utama-2), var(--utama));
+  animation: putar 6s linear infinite;
+  z-index: 0;
+}
+.author-photo-wrap figure { position: relative; z-index: 1; margin: 0 !important; }
 
 .author-photo-wrap img,
 .author-photo {
@@ -399,16 +502,18 @@ nav[role="doc-toc"] a:hover, #TOC a:hover { padding-left: 4px; }
   width: 150px !important;
   height: 150px !important;
   max-width: 100% !important;
-  margin: 0 auto !important;
+  margin: 0 !important;
   padding: 0 !important;
   object-fit: cover;
   border-radius: 50%;
-  border: 4px solid var(--utama) !important;
-  box-shadow: 0 0 0 6px rgba(var(--aksen-rgb), 0.25), 0 8px 18px rgba(0, 0, 0, 0.22);
+  border: 4px solid #fff !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+  transform: none !important;
 }
 
 .author-info { flex: 1 1 auto; position: relative; z-index: 1; }
 .author-info p { margin: 0.4rem 0; text-align: left; }
+.author-card .anchorjs-link { display: none !important; }
 
 .author-name {
   display: block;
@@ -420,11 +525,7 @@ nav[role="doc-toc"] a:hover, #TOC a:hover { padding-left: 4px; }
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.author-role {
-  display: block;
-  color: var(--aksen);
-  font-weight: 600;
-}
+.author-role { display: block; color: var(--aksen); font-weight: 600; }
 
 .author-links p {
   display: flex;
@@ -433,6 +534,8 @@ nav[role="doc-toc"] a:hover, #TOC a:hover { padding-left: 4px; }
   margin-top: 0.9rem;
 }
 .author-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-block;
   padding: 0.4rem 1.2rem;
   border-radius: 999px;
@@ -449,8 +552,46 @@ nav[role="doc-toc"] a:hover, #TOC a:hover { padding-left: 4px; }
   transform: translateY(-3px);
   box-shadow: 0 8px 16px rgba(var(--aksen-rgb), 0.45);
 }
+/* kilau yang menyapu tombol */
+.author-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s;
+}
+.author-btn:hover::after { left: 130%; }
 
-/* ===== ANTI COPY (hapus blok ini kalau teks ingin bisa diblok/disalin) ===== */
+/* =====================================================================
+   14. BLOK PROFIL DI SETIAP PRACTICUM (foto + nama di tengah)
+   ===================================================================== */
+.zoom-img {
+  border: 3px solid var(--utama) !important;
+  box-shadow: 0 0 0 6px rgba(var(--aksen-rgb), 0.25), 0 10px 24px rgba(0, 0, 0, 0.2);
+  animation: melayang 5s ease-in-out infinite;
+}
+h3.zoom-text {
+  display: block;
+  text-align: center;
+  padding: 0;
+  text-indent: 0;
+  border-bottom: none;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--gelap), var(--utama));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+h3.zoom-text .anchorjs-link,
+h3.zoom-text a.anchorjs-link { display: none !important; }
+
+/* =====================================================================
+   15. ANTI COPY (hapus blok ini kalau teks ingin bisa diblok/disalin)
+   ===================================================================== */
 .nocopy {
   -webkit-touch-callout: none;
   -webkit-user-select: none;
@@ -463,8 +604,15 @@ nav[role="doc-toc"] a:hover, #TOC a:hover { padding-left: 4px; }
 * { user-select: none; }
 *::selection { background: none; }
 *::-moz-selection { background: none; }
+/* kotak pencarian di sidebar tetap bisa diketik */
+input, textarea, [contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+}
 
-/* ===== LAYAR KECIL ===== */
+/* =====================================================================
+   16. LAYAR KECIL
+   ===================================================================== */
 @media (max-width: 600px) {
   main.content { padding: 1rem 1rem 1.4rem; border-radius: 16px; }
   .author-card { flex-direction: column; text-align: center; }
@@ -473,7 +621,28 @@ nav[role="doc-toc"] a:hover, #TOC a:hover { padding-left: 4px; }
   #title-block-header { padding: 1.1rem 1.2rem; }
 }
 
-/* ===== HORMATI PENGGUNA YANG MEMATIKAN ANIMASI ===== */
+/* =====================================================================
+   17. CETAK / SIMPAN PDF DARI BROWSER
+   ===================================================================== */
+@media print {
+  body { background: #fff !important; }
+  body::before { display: none !important; }
+  main.content {
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    padding: 0;
+  }
+  #title-block-header {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  div.sourceCode:hover, .author-card:hover { transform: none; }
+}
+
+/* =====================================================================
+   18. HORMATI PENGGUNA YANG MEMATIKAN ANIMASI
+   ===================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
@@ -481,10 +650,16 @@ nav[role="doc-toc"] a:hover, #TOC a:hover { padding-left: 4px; }
   }
 }
 
-/* nama di blok profil tiap practicum: rata tengah */
-h3.zoom-text,
-div[style*="text-align:center"] > h3 {
-  text-align: center;
-  border-bottom: none;
-  color: var(--gelap);
+.cell-output pre,
+.cell-output-stdout pre {
+  background: #ffffff !important;
+  border-left: 4px solid var(--hijau);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  box-shadow: 0 4px 14px rgba(var(--utama-rgb), 0.15);
+}
+.cell-output pre code,
+.cell-output-stdout pre code {
+  color: #2c3e50 !important;
+  background: transparent !important;
 }
