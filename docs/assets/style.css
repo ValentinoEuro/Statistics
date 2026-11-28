@@ -676,3 +676,19 @@ input, textarea, [contenteditable] {
 #quarto-sidebar .sidebar-header::before {
   box-shadow: 0 0 0 7px rgba(var(--utama-rgb), 0.12), 0 10px 24px rgba(0, 40, 70, 0.2);
 }
+
+/* matikan efek "muncul saat scroll" yang membuat foto dan elemen tak terlihat */
+.callout, table, blockquote, div.sourceCode, figure, .author-card {
+  animation: none !important;
+  opacity: 1 !important;
+  translate: none !important;
+}
+
+/* foto harus berada di atas bingkai gradasi */
+.author-photo-wrap p { margin: 0 !important; }
+
+.author-photo-wrap img,
+.author-photo {
+  position: relative !important;
+  z-index: 2 !important;
+}
