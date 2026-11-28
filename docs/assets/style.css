@@ -663,3 +663,16 @@ input, textarea, [contenteditable] {
   color: #2c3e50 !important;
   background: transparent !important;
 }
+
+/* foto profil diam, tidak bergerak */
+.author-photo-wrap,
+.author-photo-wrap::before,
+.zoom-img,
+#quarto-sidebar .sidebar-header::before {
+  animation: none !important;
+}
+
+/* bayangan foto sidebar jadi tetap (sebelumnya berdenyut) */
+#quarto-sidebar .sidebar-header::before {
+  box-shadow: 0 0 0 7px rgba(var(--utama-rgb), 0.12), 0 10px 24px rgba(0, 40, 70, 0.2);
+}
