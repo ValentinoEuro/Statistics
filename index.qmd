@@ -31,7 +31,7 @@ Penulis
 
 [Mahasiswa Data Science, Institut Teknologi Sains Bandung (ITSB)]{.author-role}
 
-Ia memiliki ketertarikan pada statistika, analisis data, dan pemrograman, serta sedang mendalami penggunaan R dan Quarto untuk membuat laporan analisis yang rapi dan *reproducible*.
+Memiliki ketertarikan pada statistika, analisis data, dan pemrograman, serta sedang mendalami penggunaan R dan Quarto untuk membuat laporan analisis yang rapi dan *reproducible*.
 
 ::: {.author-links}
 [LinkedIn](https://www.linkedin.com/in/valentino-euro-pratama-miftakhul-huda/){.author-btn}
