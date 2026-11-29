@@ -54,6 +54,7 @@ format:
     css: assets/style.css
     toc: true
     toc-depth: 3
+    toc-expand: true
     number-sections: true
     number-depth: 3
     code-fold: false
