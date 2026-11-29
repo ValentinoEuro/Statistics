@@ -30,13 +30,13 @@ book:
     - index.qmd
     - part: "Praktikum"
       chapters:
-        - chapters/Practicum 01.qmd
-        - chapters/Practicum 02.qmd
-        - chapters/Practicum 03.qmd
-        - chapters/Practicum 04.qmd
-        - chapters/Practicum 05.qmd
-        - chapters/Practicum 09.qmd
-        - chapters/Practicum 10.qmd
+        - chapters/Practicum_01.qmd
+        - chapters/Practicum_02.qmd
+        - chapters/Practicum_03.qmd
+        - chapters/Practicum_04.qmd
+        - chapters/Practicum_05.qmd
+        - chapters/Practicum_09.qmd
+        - chapters/Practicum_10.qmd
     - part: "Ujian Tengah Semester"
       chapters:
         - chapters/UTS_Valentino_52260015.qmd

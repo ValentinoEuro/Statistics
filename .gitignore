@@ -5,7 +5,8 @@
 .DS_Store
 ._*
 *_cache/
-*_files/
+/*_files/
+chapters/*_files/
 .quarto/
 _site/
 _book/
