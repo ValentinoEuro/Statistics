@@ -37,6 +37,7 @@ book:
         - chapters/Practicum_05.qmd
         - chapters/Practicum_09.qmd
         - chapters/Practicum_10.qmd
+        - chapters/Practicum_11.qmd
     - part: "Ujian Tengah Semester"
       chapters:
         - chapters/UTS_Valentino_52260015.qmd
