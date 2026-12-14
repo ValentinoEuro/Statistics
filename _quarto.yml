@@ -2,6 +2,7 @@ project:
   type: book
   output-dir: docs
   resources:
+    - images/logo-itsb.png
     - .nojekyll
     - images/author/Bakti.png
     - epub-reader.html
@@ -39,6 +40,7 @@ book:
         - chapters/Practicum_10.qmd
         - chapters/Practicum_11.qmd
         - chapters/Practicum_12.qmd
+        - chapters/Practicum_13.qmd
     - part: "Ujian Tengah Semester"
       chapters:
         - chapters/UTS_Valentino_52260015.qmd
@@ -56,13 +58,15 @@ format:
     css: assets/style.css
     toc: true
     toc-depth: 3
-    toc-expand: true
+    toc-expand: false
     number-sections: true
     number-depth: 3
     code-fold: false
     smooth-scroll: true
     link-external-newwindow: true
-    include-after-body: assets/hover-preview.html
+    include-after-body:
+      - assets/hover-preview.html
+      - assets/toc-accordion.html
     include-in-header:
       text: |
         <meta name="author" content="Bakti Siregar, M.Sc.">

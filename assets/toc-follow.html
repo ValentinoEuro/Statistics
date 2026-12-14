@@ -1,0 +1,24 @@
+<script>
+/* daftar isi kanan ikut bergulir mengikuti bagian yang sedang dibaca */
+document.addEventListener("DOMContentLoaded", function () {
+  var toc = document.querySelector('nav[role="doc-toc"]');
+  if (!toc) return;
+
+  function ikuti() {
+    var a = toc.querySelector("a.active");
+    if (!a) return;
+    var ar = a.getBoundingClientRect();
+    var nr = toc.getBoundingClientRect();
+    if (ar.top < nr.top + 60 || ar.bottom > nr.bottom - 20) {
+      toc.scrollTo({ top: toc.scrollTop + (ar.top - nr.top) - nr.height / 3, behavior: "smooth" });
+    }
+  }
+
+  new MutationObserver(ikuti).observe(toc, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["class"]
+  });
+  ikuti();
+});
+</script>

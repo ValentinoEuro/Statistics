@@ -246,6 +246,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Practicum_13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Two-Way ANOVA</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -257,7 +263,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/UTS_Valentino_52260015.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">UTS Pengantar Statistika (SDT-1305)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">UTS Pengantar Statistika (SDT-1305)</span></span></a>
   </div>
 </li>
       </ul>
@@ -274,7 +280,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="-1">
     <h2 id="toc-title">Daftar Isi</h2>
    
   <ul>
@@ -2010,6 +2016,119 @@ document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((li
 
 </script>
 
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  var toc = document.querySelector("#TOC") || document.querySelector('nav[role="doc-toc"]');
+
+  if (!toc) return;
+
+  var root = toc.querySelector("ul");
+
+  if (!root) return;
+
+
+
+  var tops = Array.prototype.filter.call(root.children, function (li) {
+
+    return li.tagName === "LI";
+
+  });
+
+
+
+  function targetOf(a) {
+
+    var id = a.getAttribute("data-scroll-target") || a.getAttribute("href");
+
+    if (!id || id.charAt(0) !== "#") return null;
+
+    try { return document.querySelector(id); } catch (e) { return null; }
+
+  }
+
+
+
+  var links = Array.prototype.slice.call(toc.querySelectorAll("a"))
+
+    .map(function (a) { return { a: a, el: targetOf(a) }; })
+
+    .filter(function (x) { return x.el; });
+
+
+
+  var ticking = false;
+
+
+
+  function update() {
+
+    ticking = false;
+
+    if (!links.length) return;
+
+
+
+    // cari judul terakhir yang sudah lewat batas atas layar
+
+    var cur = links[0];
+
+    links.forEach(function (x) {
+
+      if (x.el.getBoundingClientRect().top <= 140) cur = x;
+
+    });
+
+
+
+    // sorotan (kotak) dipasang manual
+
+    links.forEach(function (x) { x.a.classList.toggle("active", x === cur); });
+
+
+
+    // buka subbab hanya pada bab yang sedang dibaca
+
+    var li = cur.a.closest("li");
+
+    while (li && li.parentElement !== root) li = li.parentElement.closest("li");
+
+    tops.forEach(function (t) { t.classList.toggle("toc-open", t === li); });
+
+
+
+    // geser daftar isi supaya yang aktif selalu terlihat
+
+    var r = cur.a.getBoundingClientRect(), b = toc.getBoundingClientRect();
+
+    if (r.top < b.top || r.bottom > b.bottom) toc.scrollTop += r.top - b.top - 20;
+
+  }
+
+
+
+  function schedule() {
+
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+
+  }
+
+
+
+  window.addEventListener("scroll", schedule, { passive: true });
+
+  window.addEventListener("hashchange", schedule);
+
+  window.addEventListener("load", schedule);
+
+  update();
+
+  setTimeout(update, 300);
+
+});
+
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
