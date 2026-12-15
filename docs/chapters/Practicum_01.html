@@ -1816,6 +1816,44 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 </script>
+
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  function tutupSemua() {
+
+    var sidebar = document.querySelector("#quarto-sidebar");
+
+    if (!sidebar) return;
+
+    sidebar.querySelectorAll("ul.collapse.show").forEach(function (ul) {
+
+      ul.classList.remove("show");
+
+      var toggle = sidebar.querySelector('[data-bs-target="#' + ul.id + '"]');
+
+      if (toggle) {
+
+        toggle.classList.add("collapsed");
+
+        toggle.setAttribute("aria-expanded", "false");
+
+      }
+
+    });
+
+  }
+
+  tutupSemua();
+
+  setTimeout(tutupSemua, 200);
+
+});
+
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
